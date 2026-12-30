@@ -1,0 +1,13 @@
+{
+  "itemGroup.comerciocriollo.comerciocriollo": "Comercio Criollo",
+  "entity.comerciocriollo.tendero": "Tendero de barrio",
+  "entity.comerciocriollo.vendedor_ambulante": "Vendedor ambulante",
+  "item.comerciocriollo.peso_colombiano": "Peso colombiano",
+  "item.comerciocriollo.peso_colombiano.desc": "Moneda local aceptada por tenderos y vendedores ambulantes.",
+  "item.comerciocriollo.sombrero_vueltiao": "Sombrero Vueltiao",
+  "item.comerciocriollo.sombrero_vueltiao.desc": "Otorga Suerte, velocidad bajo el sol y 25% de descuento comercial.",
+  "item.comerciocriollo.ruana": "Ruana tradicional",
+  "item.comerciocriollo.ruana.desc": "Protege del congelamiento y otorga Resistencia en frío o de noche.",
+  "item.comerciocriollo.tendero_spawn_egg": "Generar tendero de barrio",
+  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Generar vendedor ambulante"
+}

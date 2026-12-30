@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "comerciocriollo",
+	"version": "${version}",
+	"name": "Comercio Criollo",
+	"description": "Pesos colombianos, tendero de barrio y vendedor ambulante, con la ruana y el sombrero vueltiao.",
+	"authors": [
+		"AlexF6"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/comerciocriollo/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.alexf6.comerciocriollo.ComercioCriolloMod"
+		],
+		"client": [
+			"io.github.alexf6.comerciocriollo.client.ComercioCriolloClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.165.2+26.3"
+	},
+	"suggests": {
+		"gastronomia": "*",
+		"faunacriolla": "*",
+		"mitosyfauna": "*"
+	},
+	"breaks": {
+		"mitosyfauna": "<2.0.0"
+	}
+}

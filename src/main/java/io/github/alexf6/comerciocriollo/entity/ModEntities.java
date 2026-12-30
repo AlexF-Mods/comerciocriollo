@@ -1,0 +1,45 @@
+package io.github.alexf6.comerciocriollo.entity;
+
+import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+/**
+ * Registro centralizado de los comerciantes.
+ */
+public final class ModEntities {
+
+    // Comerciantes locales
+    public static final EntityType<TenderoEntity> TENDERO = register(
+            "tendero",
+            EntityType.Builder.of(TenderoEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<VendedorAmbulanteEntity> VENDEDOR_AMBULANTE = register(
+            "vendedor_ambulante",
+            EntityType.Builder.of(VendedorAmbulanteEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
+    private ModEntities() {
+    }
+
+    private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, ComercioCriolloMod.id(name));
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+    }
+
+    public static void init() {
+        FabricDefaultAttributeRegistry.register(TENDERO, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VENDEDOR_AMBULANTE, FolkMerchantEntity.createAttributes());
+    }
+}

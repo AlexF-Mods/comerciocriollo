@@ -1,0 +1,13 @@
+{
+  "itemGroup.comerciocriollo.comerciocriollo": "Comercio Criollo",
+  "entity.comerciocriollo.tendero": "Neighborhood Shopkeeper",
+  "entity.comerciocriollo.vendedor_ambulante": "Street Vendor",
+  "item.comerciocriollo.peso_colombiano": "Colombian Peso",
+  "item.comerciocriollo.peso_colombiano.desc": "Local currency accepted by shopkeepers and street vendors.",
+  "item.comerciocriollo.sombrero_vueltiao": "Sombrero Vueltiao",
+  "item.comerciocriollo.sombrero_vueltiao.desc": "Grants Luck, sunlit Speed, and a 25% discount with local merchants.",
+  "item.comerciocriollo.ruana": "Traditional Ruana",
+  "item.comerciocriollo.ruana.desc": "Prevents freezing and grants Resistance in cold biomes or at night.",
+  "item.comerciocriollo.tendero_spawn_egg": "Neighborhood Shopkeeper Spawn Egg",
+  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Street Vendor Spawn Egg"
+}
