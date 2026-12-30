@@ -62,7 +62,8 @@ final class BoardVehicleGoal extends Goal {
     }
 
     private void board() {
-        if (traveler.canBoardYet() && !traveler.startRiding(vehicle) && !complained) {
+        // Al rozarlo, garage ya pudo haberlo subido en este mismo tick
+        if (!traveler.isPassenger() && traveler.canBoardYet() && !traveler.startRiding(vehicle) && !complained) {
             traveler.complainAboutSeats();
             complained = true;
         }
