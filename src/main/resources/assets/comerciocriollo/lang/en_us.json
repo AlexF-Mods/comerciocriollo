@@ -38,5 +38,16 @@
   "advancements.comerciocriollo.first_delivery.title": "Special Delivery",
   "advancements.comerciocriollo.first_delivery.description": "Take a package from one board and hand it in at another, 300 blocks away or more",
   "advancements.comerciocriollo.long_delivery.title": "Coast to Coast",
-  "advancements.comerciocriollo.long_delivery.description": "Earn the top delivery pay: 40 pesos, about 1,900 blocks away"
+  "advancements.comerciocriollo.long_delivery.description": "Earn the top delivery pay: 40 pesos, about 1,900 blocks away",
+  "container.comerciocriollo.tablero_encargos": "Job Board · %s",
+  "reputation.comerciocriollo.progress": "%s %s/%s",
+  "reputation.comerciocriollo.forastero": "Stranger",
+  "reputation.comerciocriollo.conocido": "Familiar Face",
+  "reputation.comerciocriollo.vecino": "Neighbor",
+  "reputation.comerciocriollo.compadre": "Compadre",
+  "message.comerciocriollo.reputation.level_up": "The town at x %2$s, z %3$s now treats you as: %1$s. Its merchants give you %4$s%% off",
+  "advancements.comerciocriollo.town_vecino.title": "One of the Neighbors",
+  "advancements.comerciocriollo.town_vecino.description": "Do jobs for the same town until it treats you as a neighbor (20 points)",
+  "advancements.comerciocriollo.town_compadre.title": "Compadre!",
+  "advancements.comerciocriollo.town_compadre.description": "Earn a town's full trust: 50 points and 15% off with its merchants"
 }

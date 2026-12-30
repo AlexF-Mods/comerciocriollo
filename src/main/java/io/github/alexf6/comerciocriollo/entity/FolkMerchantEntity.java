@@ -2,6 +2,7 @@ package io.github.alexf6.comerciocriollo.entity;
 
 import io.github.alexf6.comerciocriollo.item.ModItems;
 import io.github.alexf6.comerciocriollo.logic.EconomyLogic;
+import io.github.alexf6.comerciocriollo.town.TownStanding;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -44,7 +45,7 @@ import java.util.Optional;
 /**
  * Clase base compartida para los comerciantes locales del mod ({@link TenderoEntity} y
  * {@link VendedorAmbulanteEntity}). Maneja la interfaz vanilla de comercio, la recompensa de XP
- * y el descuento dinámico por cliente al portar el Sombrero Vueltiao preservando los usos previos.
+ * y el descuento de cada cliente (Sombrero Vueltiao y confianza del pueblo) preservando los usos previos.
  */
 public abstract class FolkMerchantEntity extends AbstractVillager {
 
@@ -60,18 +61,19 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
             int maxUses,
             int xp
     ) {
-        public MerchantOffer toOffer(boolean wearingVueltiao, int preservedUses) {
-            int finalCost = applyDiscount
-                    ? EconomyLogic.computeDiscountedTradeCost(baseCost, wearingVueltiao)
-                    : baseCost;
+        /** El descuento va aparte del precio base, así la pantalla muestra el precio normal tachado. */
+        public MerchantOffer toOffer(int discountPercent, int preservedUses) {
             MerchantOffer offer = new MerchantOffer(
-                    new ItemCost(currency, finalCost),
+                    new ItemCost(currency, baseCost),
                     Optional.empty(),
                     new ItemStack(result, count),
                     maxUses,
                     xp,
                     0.05F
             );
+            if (applyDiscount) {
+                offer.setSpecialPriceDiff(EconomyLogic.discountedCost(baseCost, discountPercent) - baseCost);
+            }
             int cappedUses = Math.min(preservedUses, maxUses);
             for (int i = 0; i < cappedUses; i++) {
                 offer.increaseUses();
@@ -83,7 +85,8 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
     /** Radio, en bloques, del que no se aleja un comerciante que nace en una estructura. */
     private static final int STRUCTURE_HOME_RADIUS = 10;
 
-    private Boolean lastCustomerHadVueltiao = null;
+    /** Descuento con el que están calculadas las ofertas; -1 si hay que calcularlas. */
+    private int offersDiscount = -1;
     private long lastRestockTick;
 
     protected FolkMerchantEntity(EntityType<? extends AbstractVillager> entityType, Level level) {
@@ -153,10 +156,10 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
 
     @Override
     protected void updateTrades(ServerLevel level) {
-        rebuildOffersForCustomer(false);
+        rebuildOffers(0);
     }
 
-    private void rebuildOffersForCustomer(boolean wearingVueltiao) {
+    private void rebuildOffers(int discountPercent) {
         List<OfferSpec> specs = buildOfferSpecs();
         MerchantOffers offers = this.getOffers();
         int[] previousUses = new int[specs.size()];
@@ -165,9 +168,9 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         }
         offers.clear();
         for (int i = 0; i < specs.size(); i++) {
-            offers.add(specs.get(i).toOffer(wearingVueltiao, previousUses[i]));
+            offers.add(specs.get(i).toOffer(discountPercent, previousUses[i]));
         }
-        lastCustomerHadVueltiao = wearingVueltiao;
+        offersDiscount = discountPercent;
     }
 
     @Override
@@ -175,13 +178,15 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         if (!this.isAlive() || this.isTrading() || this.isBaby()) {
             return super.mobInteract(player, hand);
         }
-        if (!(this.level() instanceof ServerLevel)) {
+        if (!(this.level() instanceof ServerLevel serverLevel)) {
             return InteractionResult.CONSUME;
         }
 
         boolean wearingVueltiao = player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.SOMBRERO_VUELTIAO);
-        if (this.getOffers().isEmpty() || lastCustomerHadVueltiao == null || lastCustomerHadVueltiao != wearingVueltiao) {
-            rebuildOffersForCustomer(wearingVueltiao);
+        int discount = EconomyLogic.discountPercent(
+                wearingVueltiao, TownStanding.levelAt(serverLevel, this.blockPosition(), player));
+        if (this.getOffers().isEmpty() || offersDiscount != discount) {
+            rebuildOffers(discount);
         }
         restockIfDue();
 

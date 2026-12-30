@@ -2,6 +2,8 @@ package io.github.alexf6.comerciocriollo.job;
 
 import io.github.alexf6.comerciocriollo.item.ModItems;
 import io.github.alexf6.comerciocriollo.logic.JobLogic;
+import io.github.alexf6.comerciocriollo.logic.ReputationLevel;
+import io.github.alexf6.comerciocriollo.town.TownStanding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -82,6 +84,8 @@ public class JobBoardBlock extends BaseEntityBlock {
         level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
         player.sendOverlayMessage(Component.translatable("message.comerciocriollo.delivery.paid", pay));
         JobAchievements.delivered(player, pay);
+        TownStanding.earn(level, delivery.origin().pos(), player, ReputationLevel.DELIVERY_POINTS);
+        TownStanding.earn(level, pos, player, ReputationLevel.DELIVERY_POINTS);
     }
 
     @Override

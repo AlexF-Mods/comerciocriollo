@@ -1,7 +1,10 @@
 package io.github.alexf6.comerciocriollo.job;
 
 import io.github.alexf6.comerciocriollo.item.ModItems;
+import io.github.alexf6.comerciocriollo.logic.ReputationLevel;
+import io.github.alexf6.comerciocriollo.town.TownStanding;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.SimpleMenuProvider;
@@ -63,6 +66,9 @@ final class JobBoardMerchant implements Merchant {
         areas.setDirty();
         if (!offer.getResult().is(ModItems.PAQUETE)) {  // Recoger un paquete todavía no es cumplir
             JobAchievements.completedJob(player);
+            if (player.level() instanceof ServerLevel level) {
+                TownStanding.earn(level, board.getBlockPos(), player, ReputationLevel.SUPPLY_POINTS);
+            }
         }
         refreshOtherScreens();
     }

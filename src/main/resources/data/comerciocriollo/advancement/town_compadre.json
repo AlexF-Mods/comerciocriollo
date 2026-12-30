@@ -1,0 +1,25 @@
+{
+  "parent": "comerciocriollo:town_vecino",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.town_compadre.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.town_compadre.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

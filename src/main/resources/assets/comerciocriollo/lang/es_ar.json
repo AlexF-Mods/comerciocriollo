@@ -38,5 +38,16 @@
   "advancements.comerciocriollo.first_delivery.title": "Encomienda",
   "advancements.comerciocriollo.first_delivery.description": "Recogé un paquete en un tablero y entregalo en otro, a 300 bloques o más",
   "advancements.comerciocriollo.long_delivery.title": "De punta a punta",
-  "advancements.comerciocriollo.long_delivery.description": "Cobrá la entrega mejor pagada: 40 pesos, a unos 1900 bloques"
+  "advancements.comerciocriollo.long_delivery.description": "Cobrá la entrega mejor pagada: 40 pesos, a unos 1900 bloques",
+  "container.comerciocriollo.tablero_encargos": "Encargos · %s",
+  "reputation.comerciocriollo.progress": "%s %s/%s",
+  "reputation.comerciocriollo.forastero": "Forastero",
+  "reputation.comerciocriollo.conocido": "Conocido",
+  "reputation.comerciocriollo.vecino": "Vecino",
+  "reputation.comerciocriollo.compadre": "Compadre",
+  "message.comerciocriollo.reputation.level_up": "El pueblo en x %2$s, z %3$s ya te trata de: %1$s. Sus comerciantes te dan %4$s%% de descuento",
+  "advancements.comerciocriollo.town_vecino.title": "Como de la cuadra",
+  "advancements.comerciocriollo.town_vecino.description": "Hacé encargos para un mismo pueblo hasta que te trate de vecino (20 puntos)",
+  "advancements.comerciocriollo.town_compadre.title": "¡Quiubo, compadre!",
+  "advancements.comerciocriollo.town_compadre.description": "Ganate toda la confianza de un pueblo: 50 puntos y 15 % de descuento con sus comerciantes"
 }

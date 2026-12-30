@@ -1,0 +1,25 @@
+{
+  "parent": "comerciocriollo:first_job",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:tablero_encargos"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.town_vecino.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.town_vecino.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

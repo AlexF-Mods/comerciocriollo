@@ -17,6 +17,19 @@ Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compart
 - **Pedidos**: entrega lo que piden (cosechas, cuero, sopas de `gastronomia`…) y cobra ahí mismo. Cada uno se puede hacer 2 veces al día.
 - **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo. Los pueblos generados antes de esta versión no tienen tablero.
 
+### Confianza del pueblo
+
+Cada encargo te da puntos en ese pueblo: 1 por pedido y 2 por paquete, que cuentan en el pueblo de salida y en el de llegada. Son de cada jugador, no caducan y no se pierden al mover el tablero. El título del tablero muestra tu nivel y los puntos que faltan.
+
+| Nivel | Puntos | Descuento |
+|---|---|---|
+| Forastero | 0 | 0 % |
+| Conocido | 6 | 5 % |
+| Vecino | 20 | 10 % |
+| Compadre | 50 | 15 % |
+
+El descuento vale con los comerciantes de este mod que estén a 128 bloques o menos del primer tablero donde alguien cumplió un encargo, y se suma al del sombrero vueltiao (40 % como máximo). El precio normal sale tachado. Un tablero en tu propia base también crea un pueblo. Los aldeanos y sus cambios por esmeraldas no se tocan.
+
 ## Con otros mods
 
 Ninguno es obligatorio. Si están instalados:

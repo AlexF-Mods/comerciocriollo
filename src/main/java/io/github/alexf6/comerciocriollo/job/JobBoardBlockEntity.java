@@ -1,6 +1,8 @@
 package io.github.alexf6.comerciocriollo.job;
 
+import io.github.alexf6.comerciocriollo.town.TownStanding;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,7 +21,8 @@ public class JobBoardBlockEntity extends BlockEntity {
     void openFor(ServerLevel level, Player player) {
         JobAreas areas = JobAreas.of(level);
         new JobBoardMerchant(this, areas, areas.today(level, worldPosition))
-                .open(player, getBlockState().getBlock().getName());
+                .open(player, Component.translatable("container.comerciocriollo.tablero_encargos",
+                        TownStanding.progress(level, worldPosition, player)));
     }
 
     boolean isReachableBy(Player player) {

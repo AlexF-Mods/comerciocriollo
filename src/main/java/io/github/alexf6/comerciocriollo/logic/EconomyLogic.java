@@ -2,12 +2,14 @@ package io.github.alexf6.comerciocriollo.logic;
 
 /**
  * Reglas puras de cálculo económico para el intercambio de pesos colombianos
- * y los descuentos comerciales del Sombrero Vueltiao.
+ * y los descuentos de los comerciantes.
  */
 public final class EconomyLogic {
 
     /** Ticks entre reposiciones: medio día de Minecraft, el ritmo de un aldeano. */
     public static final long RESTOCK_INTERVAL_TICKS = 12_000L;
+
+    private static final int VUELTIAO_PERCENT = 25;
 
     private EconomyLogic() {
     }
@@ -20,15 +22,15 @@ public final class EconomyLogic {
         return nowTick < lastRestockTick || nowTick - lastRestockTick >= RESTOCK_INTERVAL_TICKS;
     }
 
-    /**
-     * Calcula el precio en esmeraldas o pesos aplicando el descuento del Sombrero Vueltiao.
-     */
-    public static int computeDiscountedTradeCost(int baseCost, boolean wearingVueltiao) {
+    /** Descuento total, en porcentaje: el del Sombrero Vueltiao se suma al de la confianza del pueblo. */
+    public static int discountPercent(boolean wearingVueltiao, ReputationLevel reputation) {
+        return (wearingVueltiao ? VUELTIAO_PERCENT : 0) + reputation.discountPercent();
+    }
+
+    /** Precio con {@code percent} % de descuento, redondeado a favor del cliente y nunca menor que 1. */
+    public static int discountedCost(int baseCost, int percent) {
         int safeBase = Math.max(1, baseCost);
-        if (!wearingVueltiao || safeBase == 1) {
-            return safeBase;
-        }
-        return Math.max(1, (int) Math.floor(safeBase * 0.75));
+        return Math.max(1, safeBase * (100 - Math.clamp(percent, 0, 100)) / 100);
     }
 
     /**
