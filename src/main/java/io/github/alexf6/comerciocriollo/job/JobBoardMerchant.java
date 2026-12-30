@@ -1,5 +1,6 @@
 package io.github.alexf6.comerciocriollo.job;
 
+import io.github.alexf6.comerciocriollo.entity.ViajeroEntity;
 import io.github.alexf6.comerciocriollo.item.ModItems;
 import io.github.alexf6.comerciocriollo.logic.ReputationLevel;
 import io.github.alexf6.comerciocriollo.town.TownStanding;
@@ -64,13 +65,21 @@ final class JobBoardMerchant implements Merchant {
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         areas.setDirty();
-        if (!offer.getResult().is(ModItems.PAQUETE)) {  // Recoger un paquete todavía no es cumplir
-            JobAchievements.completedJob(player);
-            if (player.level() instanceof ServerLevel level) {
-                TownStanding.earn(level, board.getBlockPos(), player, ReputationLevel.SUPPLY_POINTS);
-            }
+        if (player.level() instanceof ServerLevel level) {
+            onTaken(level, offer.getResult());
         }
         refreshOtherScreens();
+    }
+
+    /** Recoger un paquete o un viajero todavía no es cumplir. */
+    private void onTaken(ServerLevel level, ItemStack result) {
+        if (result.is(ModItems.TIQUETE)) {
+            ViajeroEntity.waitFor(level, board.getBlockPos(), player);
+            player.sendSystemMessage(Component.translatable("message.comerciocriollo.traveler.taken"));
+        } else if (!result.is(ModItems.PAQUETE)) {
+            JobAchievements.completedJob(player);
+            TownStanding.earn(level, board.getBlockPos(), player, ReputationLevel.SUPPLY_POINTS);
+        }
     }
 
     /**

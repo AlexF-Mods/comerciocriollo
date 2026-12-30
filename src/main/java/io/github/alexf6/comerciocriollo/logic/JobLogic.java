@@ -19,6 +19,11 @@ public final class JobLogic {
     public static final int DEPOSIT = 4;
     public static final int MAX_DELIVERY_PAY = 40;
 
+    /** Lo que espera un viajero desde que se toma su tiquete: tres días de Minecraft. */
+    public static final long TRAVELER_PATIENCE_TICKS = 3 * TICKS_PER_DAY;
+    /** Distancia máxima, en bloques, entre el viajero y el tablero donde se cobra: el vehículo no cabe en la plaza. */
+    public static final int TRAVELER_ARRIVAL_RADIUS = 32;
+
     private static final int BASE_DELIVERY_PAY = 8;
     private static final int BLOCKS_PER_EXTRA_PESO = 50;
 
@@ -36,6 +41,11 @@ public final class JobLogic {
         }
         double pay = BASE_DELIVERY_PAY + Math.floor((distance - MIN_DELIVERY_DISTANCE) / BLOCKS_PER_EXTRA_PESO);
         return (int) Math.min(MAX_DELIVERY_PAY, pay);
+    }
+
+    /** Pesos por llevar a un viajero a {@code distance} bloques: una vez y media lo de un paquete. */
+    public static int passengerPay(double distance) {
+        return deliveryPay(distance) * 3 / 2;
     }
 
     /** Clave de la zona que contiene la columna ({@code x}, {@code z}), en bloques. */

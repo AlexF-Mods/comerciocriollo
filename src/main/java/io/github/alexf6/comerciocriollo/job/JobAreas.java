@@ -3,6 +3,7 @@ package io.github.alexf6.comerciocriollo.job;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
+import io.github.alexf6.comerciocriollo.compat.GarageVehicles;
 import io.github.alexf6.comerciocriollo.item.ModItems;
 import io.github.alexf6.comerciocriollo.logic.JobLogic;
 import io.github.alexf6.comerciocriollo.logic.SupplyJobs;
@@ -43,6 +44,7 @@ final class JobAreas extends SavedData {
     private static final int SUPPLY_JOBS = 4;
     private static final int SUPPLY_USES = 2;
     private static final int PACKAGES = 4;
+    private static final int PASSENGERS = 3;
     /** Se busca alrededor de un punto alejado, para no encontrar el pueblo de esta misma zona. */
     private static final int SEARCH_OFFSET = 1_000;
     private static final int SEARCH_DIRECTIONS = 4;
@@ -92,13 +94,16 @@ final class JobAreas extends SavedData {
 
     private static MerchantOffers buildOffers(ServerLevel level, BlockPos board, Area area) {
         MerchantOffers list = new MerchantOffers();
-        ItemStack parcel = new ItemStack(ModItems.PAQUETE);
-        parcel.set(Delivery.COMPONENT, new Delivery(GlobalPos.of(level.dimension(), board), area.destination));
-        list.add(new MerchantOffer(new ItemCost(ModItems.PESO_COLOMBIANO, JobLogic.DEPOSIT), parcel, PACKAGES, 0, 0.0F));
+        Delivery delivery = new Delivery(GlobalPos.of(level.dimension(), board), area.destination);
+        list.add(tripOffer(ModItems.PAQUETE, delivery, PACKAGES));
 
         List<MerchantOffer> supplies = availableSupplies();
         for (int index : JobLogic.pick(JobLogic.seed(area.day, area.key), supplies.size(), SUPPLY_JOBS)) {
             list.add(supplies.get(index));
+        }
+        // Siempre al final: los usos se guardan por posición y quitar o poner garage no debe mover los demás
+        if (GarageVehicles.isInstalled()) {
+            list.add(tripOffer(ModItems.TIQUETE, delivery, PASSENGERS));
         }
         for (int i = 0; i < Math.min(area.uses.length, list.size()); i++) {
             MerchantOffer offer = list.get(i);
@@ -107,6 +112,12 @@ final class JobAreas extends SavedData {
             }
         }
         return list;
+    }
+
+    private static MerchantOffer tripOffer(Item item, Delivery delivery, int uses) {
+        ItemStack result = new ItemStack(item);
+        result.set(Delivery.COMPONENT, delivery);
+        return new MerchantOffer(new ItemCost(ModItems.PESO_COLOMBIANO, JobLogic.DEPOSIT), result, uses, 0, 0.0F);
     }
 
     private static List<MerchantOffer> availableSupplies() {

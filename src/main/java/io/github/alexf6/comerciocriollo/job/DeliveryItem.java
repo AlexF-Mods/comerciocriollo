@@ -10,10 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 
-/** Paquete de una entrega. Su descripción dice de dónde salió y hacia dónde conviene llevarlo. */
-public class PackageItem extends Item {
+/** Paquete o tiquete de un encargo de viaje. Su descripción dice de dónde salió y hacia dónde conviene ir. */
+public class DeliveryItem extends Item {
 
-    public PackageItem(Properties properties) {
+    public DeliveryItem(Properties properties) {
         super(properties);
     }
 
@@ -27,17 +27,17 @@ public class PackageItem extends Item {
             TooltipFlag flag
     ) {
         super.appendHoverText(stack, context, display, consumer, flag);
-        consumer.accept(Component.translatable("item.comerciocriollo.paquete.rule", JobLogic.MIN_DELIVERY_DISTANCE)
+        consumer.accept(Component.translatable(getDescriptionId() + ".rule", JobLogic.MIN_DELIVERY_DISTANCE)
                 .withStyle(ChatFormatting.GRAY));
         Delivery delivery = stack.get(Delivery.COMPONENT);
         if (delivery == null) {
             return;
         }
         BlockPos origin = delivery.origin().pos();
-        consumer.accept(Component.translatable("item.comerciocriollo.paquete.origin", origin.getX(), origin.getZ())
+        consumer.accept(Component.translatable("item.comerciocriollo.delivery.origin", origin.getX(), origin.getZ())
                 .withStyle(ChatFormatting.DARK_GRAY));
         delivery.destination().ifPresent(town -> consumer.accept(
-                Component.translatable("item.comerciocriollo.paquete.destination", town.getX(), town.getZ())
+                Component.translatable("item.comerciocriollo.delivery.destination", town.getX(), town.getZ())
                         .withStyle(ChatFormatting.GOLD)));
     }
 }

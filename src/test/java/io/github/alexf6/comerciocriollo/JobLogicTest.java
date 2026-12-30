@@ -29,6 +29,20 @@ class JobLogicTest {
     }
 
     @Test
+    void passengersPayMoreThanPackagesAndFitInOneStack() {
+        assertEquals(0, JobLogic.passengerPay(299.9));
+        for (int distance = JobLogic.MIN_DELIVERY_DISTANCE; distance < 5_000; distance += 50) {
+            int pay = JobLogic.passengerPay(distance);
+            assertTrue(pay > JobLogic.deliveryPay(distance) && pay <= 64, distance + " -> " + pay);
+        }
+    }
+
+    @Test
+    void aWaitingPassengerIsNeverCloseToABoardThatPays() {
+        assertTrue(JobLogic.TRAVELER_ARRIVAL_RADIUS < JobLogic.MIN_DELIVERY_DISTANCE / 2);
+    }
+
+    @Test
     void jobsAreDistinctStableAndInRange() {
         for (long seed = 0; seed < 200; seed++) {
             int[] jobs = JobLogic.pick(seed, 18, 4);

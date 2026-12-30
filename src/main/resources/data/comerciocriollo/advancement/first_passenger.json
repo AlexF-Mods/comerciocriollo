@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "garage"
+      ]
+    }
+  ],
+  "parent": "comerciocriollo:first_delivery",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:tiquete"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.first_passenger.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.first_passenger.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

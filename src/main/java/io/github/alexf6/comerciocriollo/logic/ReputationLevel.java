@@ -14,6 +14,8 @@ public enum ReputationLevel {
     public static final int SUPPLY_POINTS = 1;
     /** Puntos por entregar un paquete, tanto en el pueblo que lo envía como en el que lo recibe. */
     public static final int DELIVERY_POINTS = 2;
+    /** Puntos por llevar a un viajero, en los dos pueblos. */
+    public static final int PASSENGER_POINTS = 3;
     /** Tope de puntos guardados: muy por encima del último nivel y lejos de desbordar un {@code int}. */
     public static final int MAX_POINTS = 1_000_000;
     /**

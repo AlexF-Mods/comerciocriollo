@@ -11,7 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 /**
- * Registro centralizado de los comerciantes.
+ * Registro centralizado de los comerciantes y viajeros.
  */
 public final class ModEntities {
 
@@ -37,6 +37,15 @@ public final class ModEntities {
                     .clientTrackingRange(8)
     );
 
+    /** Sentado, la cadera queda a la altura del cojín, como la de un jugador. */
+    public static final EntityType<ViajeroEntity> VIAJERO = register(
+            "viajero",
+            EntityType.Builder.of(ViajeroEntity::new, MobCategory.MISC)
+                    .sized(0.65F, 1.95F)
+                    .ridingOffset(-0.6F)
+                    .clientTrackingRange(8)
+    );
+
     private ModEntities() {
     }
 
@@ -49,5 +58,6 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(TENDERO, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VENDEDOR_AMBULANTE, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MECANICO, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VIAJERO, FolkMerchantEntity.createAttributes());
     }
 }

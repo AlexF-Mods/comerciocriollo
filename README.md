@@ -17,9 +17,19 @@ Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compart
 - **Pedidos**: entrega lo que piden (cosechas, cuero, sopas de `gastronomia`…) y cobra ahí mismo. Cada uno se puede hacer 2 veces al día.
 - **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo. Los pueblos generados antes de esta versión no tienen tablero.
 
+### Viajeros
+
+Con `garage` instalado, cada zona ofrece además 3 viajeros al día.
+
+1. Deja 4 pesos en el tablero y recibes un **tiquete**; el viajero aparece a tu lado y espera ahí.
+2. Súbete a un vehículo de `garage` con un puesto libre y parquéalo cerca: el viajero camina hasta él y se sube. Si te bajas, él también; si vuelves, se sube otra vez. No va a pie.
+3. Haz clic derecho con el tiquete en otro tablero a 300 bloques o más, con el viajero a 32 bloques o menos. Paga una vez y media lo de un paquete (12 a 60 pesos).
+
+En la moto cabe uno y en la chiva van los tres. El motocarguero no tiene puesto. Un viajero no recibe daño, solo viaja con quien tomó su tiquete y se va si pasan 3 días de Minecraft.
+
 ### Confianza del pueblo
 
-Cada encargo te da puntos en ese pueblo: 1 por pedido y 2 por paquete, que cuentan en el pueblo de salida y en el de llegada. Son de cada jugador, no caducan y no se pierden al mover el tablero. El título del tablero muestra tu nivel y los puntos que faltan.
+Cada encargo te da puntos en ese pueblo: 1 por pedido, 2 por paquete y 3 por viajero; los dos últimos cuentan en el pueblo de salida y en el de llegada. Son de cada jugador, no caducan y no se pierden al mover el tablero. El título del tablero muestra tu nivel y los puntos que faltan.
 
 | Nivel | Puntos | Descuento |
 |---|---|---|
@@ -39,7 +49,7 @@ Ninguno es obligatorio. Si están instalados:
 | `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum. Sin él, el vendedor de frutas ofrece fruta vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
 | `pueblocriollo` | Pone un tablero en cada plaza y es el destino que sugieren los paquetes |
-| `garage` | El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
+| `garage` | El tablero ofrece viajeros. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16) |
 | `musicacriolla` | El tendero vende los cuatro discos (24) |
 | `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón y la Madremonte 8–16 |

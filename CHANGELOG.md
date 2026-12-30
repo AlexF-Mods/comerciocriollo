@@ -9,7 +9,8 @@
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
-- Doce logros en una pestaña propia: primer peso, cada comerciante, encargos, entregas y confianza.
+- Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.
+- Trece logros en una pestaña propia: primer peso, cada comerciante, encargos, entregas, viajeros y confianza.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 - Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte, el Silbón, la Candileja y el Hombre Caimán.
 

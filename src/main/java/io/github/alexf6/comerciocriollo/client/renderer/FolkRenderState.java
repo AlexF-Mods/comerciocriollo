@@ -7,5 +7,8 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
  */
 public class FolkRenderState extends LivingEntityRenderState {
     public int variant = 0;
-    public boolean isVendor = false;
+    public boolean hasApron = false;
+    public boolean hasHat = false;
+    public boolean hasPack = false;
+    public boolean isSitting = false;
 }

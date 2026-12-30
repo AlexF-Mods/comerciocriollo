@@ -1,16 +1,8 @@
 package io.github.alexf6.comerciocriollo.job;
 
-import io.github.alexf6.comerciocriollo.item.ModItems;
-import io.github.alexf6.comerciocriollo.logic.JobLogic;
-import io.github.alexf6.comerciocriollo.logic.ReputationLevel;
-import io.github.alexf6.comerciocriollo.town.TownStanding;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Tablero de encargos: con un paquete en la mano se entrega; si no, se ven los encargos del día. */
+/** Tablero de encargos: con un paquete o un tiquete en la mano se cobra; si no, se ven los encargos del día. */
 public class JobBoardBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
@@ -50,11 +42,11 @@ public class JobBoardBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(
             ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
     ) {
-        if (!stack.is(ModItems.PAQUETE)) {
+        if (!HandIn.accepts(stack)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level instanceof ServerLevel serverLevel) {
-            deliver(serverLevel, pos, player, stack);
+            HandIn.at(serverLevel, pos, player, stack);
         }
         return InteractionResult.SUCCESS;
     }
@@ -65,27 +57,6 @@ public class JobBoardBlock extends BaseEntityBlock {
             board.openFor(serverLevel, player);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    private static void deliver(ServerLevel level, BlockPos pos, Player player, ItemStack stack) {
-        Delivery delivery = stack.get(Delivery.COMPONENT);
-        int pay = delivery != null && delivery.origin().dimension() == level.dimension()
-                ? JobLogic.deliveryPay(JobBoardBlockEntity.horizontalDistance(delivery.origin().pos(), pos))
-                : 0;
-        if (pay == 0) {
-            player.sendOverlayMessage(Component.translatable(
-                    "message.comerciocriollo.delivery.too_close", JobLogic.MIN_DELIVERY_DISTANCE));
-            return;
-        }
-        // Se consume siempre, también en creativo: el paquete es el recibo del pago
-        stack.shrink(1);
-        ItemStack pesos = new ItemStack(ModItems.PESO_COLOMBIANO, pay);
-        player.getInventory().placeItemBackInInventory(pesos, Prediction.SERVER_ONLY);
-        level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
-        player.sendOverlayMessage(Component.translatable("message.comerciocriollo.delivery.paid", pay));
-        JobAchievements.delivered(player, pay);
-        TownStanding.earn(level, delivery.origin().pos(), player, ReputationLevel.DELIVERY_POINTS);
-        TownStanding.earn(level, pos, player, ReputationLevel.DELIVERY_POINTS);
     }
 
     @Override

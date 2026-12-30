@@ -10,6 +10,10 @@ final class JobAchievements {
     private JobAchievements() {
     }
 
+    static void droveTraveler(Player player) {
+        ModAchievements.award(player, "first_passenger");
+    }
+
     static void completedJob(Player player) {
         ModAchievements.award(player, "first_job");
     }

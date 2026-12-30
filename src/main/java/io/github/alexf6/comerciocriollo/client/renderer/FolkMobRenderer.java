@@ -49,7 +49,10 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
     public void extractRenderState(T entity, FolkRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.variant = 0;
-        state.isVendor = false;
+        state.hasApron = false;
+        state.hasHat = false;
+        state.hasPack = false;
+        state.isSitting = entity.isPassenger();
         if (extraExtractor != null) {
             extraExtractor.accept(entity, state);
         }
