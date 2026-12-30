@@ -11,5 +11,6 @@
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 
 ### Corregido
+- Romper y volver a poner un tablero ya no renueva los encargos del día: los comparte toda la zona y se guardan con el mundo.
 - El tendero y el vendedor reponen existencias cada medio día; antes se agotaban para siempre.
 - Ya no desaparecen al alejarse el jugador, y los que nacen en una estructura se quedan cerca de su puesto.

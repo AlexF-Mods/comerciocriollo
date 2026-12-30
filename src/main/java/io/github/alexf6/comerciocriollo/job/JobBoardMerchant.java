@@ -13,25 +13,27 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
 /**
- * Adapta un tablero a la pantalla de comercio vanilla. Hay uno por jugador que lo abre; todos comparten las ofertas,
+ * Adapta un tablero a la pantalla de comercio vanilla. Hay uno por jugador; toda la zona comparte las ofertas,
  * así que un encargo que se agota se agota para todos.
  */
 final class JobBoardMerchant implements Merchant {
 
     private final JobBoardBlockEntity board;
-    private final MerchantOffers offers;
+    private final JobAreas areas;
+    private final JobAreas.Area area;
     private Player player;
     private boolean movingStack;
 
-    JobBoardMerchant(JobBoardBlockEntity board, MerchantOffers offers) {
+    JobBoardMerchant(JobBoardBlockEntity board, JobAreas areas, JobAreas.Area area) {
         this.board = board;
-        this.offers = offers;
+        this.areas = areas;
+        this.area = area;
     }
 
     void open(Player customer, Component title) {
         setTradingPlayer(customer);
         customer.openMenu(new SimpleMenuProvider((id, inventory, p) -> new Menu(id, inventory, this), title))
-                .ifPresent(id -> customer.sendMerchantOffers(id, offers, 0, 0, false, false));
+                .ifPresent(id -> customer.sendMerchantOffers(id, area.offers(), 0, 0, false, false));
     }
 
     @Override
@@ -46,7 +48,7 @@ final class JobBoardMerchant implements Merchant {
 
     @Override
     public MerchantOffers getOffers() {
-        return offers;
+        return area.offers();
     }
 
     @Override
@@ -57,7 +59,7 @@ final class JobBoardMerchant implements Merchant {
     @Override
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
-        board.setChanged();
+        areas.setDirty();
     }
 
     @Override
@@ -91,7 +93,7 @@ final class JobBoardMerchant implements Merchant {
     /** También cierra la pantalla si cambia el día, porque sus ofertas ya no valen. */
     @Override
     public boolean stillValid(Player customer) {
-        return customer == player && board.isCurrent(offers) && board.isReachableBy(customer);
+        return customer == player && area.isToday(customer.level().getGameTime()) && board.isReachableBy(customer);
     }
 
     /**

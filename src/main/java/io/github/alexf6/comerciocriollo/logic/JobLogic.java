@@ -10,6 +10,11 @@ public final class JobLogic {
 
     /** Distancia mínima, en bloques, entre el tablero de origen y el de entrega. */
     public static final int MIN_DELIVERY_DISTANCE = 300;
+    /**
+     * Lado, en bloques, de las zonas que comparten encargos. Su diagonal es menor que {@link #MIN_DELIVERY_DISTANCE},
+     * así que nunca se cobra una entrega dentro de la misma zona.
+     */
+    public static final int AREA_SIZE = 192;
     /** Pesos que se dejan al recoger un paquete; el pago de cualquier entrega válida los supera. */
     public static final int DEPOSIT = 4;
     public static final int MAX_DELIVERY_PAY = 40;
@@ -33,9 +38,14 @@ public final class JobLogic {
         return (int) Math.min(MAX_DELIVERY_PAY, pay);
     }
 
-    /** Semilla estable de un tablero en un día: recargar el mundo no cambia los encargos. */
-    public static long seed(long day, long packedPos) {
-        return day * 0x9E3779B97F4A7C15L ^ packedPos;
+    /** Clave de la zona que contiene la columna ({@code x}, {@code z}), en bloques. */
+    public static long areaOf(int x, int z) {
+        return (long) Math.floorDiv(x, AREA_SIZE) << 32 | Math.floorDiv(z, AREA_SIZE) & 0xFFFFFFFFL;
+    }
+
+    /** Semilla estable de una zona en un día: recargar el mundo o cambiar el tablero no cambia los encargos. */
+    public static long seed(long day, long area) {
+        return day * 0x9E3779B97F4A7C15L ^ area;
     }
 
     /** Elige hasta {@code count} índices distintos de {@code [0, size)}. O(size). */

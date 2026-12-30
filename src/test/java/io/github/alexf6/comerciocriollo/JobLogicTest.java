@@ -53,6 +53,19 @@ class JobLogicTest {
     }
 
     @Test
+    void boardsInTheSameAreaShareJobsAndCannotDeliverToEachOther() {
+        int last = JobLogic.AREA_SIZE - 1;
+        assertEquals(JobLogic.areaOf(0, 0), JobLogic.areaOf(last, last));
+        assertEquals(JobLogic.areaOf(-1, -1), JobLogic.areaOf(-JobLogic.AREA_SIZE, -JobLogic.AREA_SIZE));
+        assertEquals(0, JobLogic.deliveryPay(Math.hypot(last, last)));
+
+        int[] sides = {-30_000_000, -JobLogic.AREA_SIZE, 0, JobLogic.AREA_SIZE, 29_999_999};
+        long distinct = Arrays.stream(sides).boxed()
+                .flatMap(x -> Arrays.stream(sides).mapToObj(z -> JobLogic.areaOf(x, z))).distinct().count();
+        assertEquals(sides.length * sides.length, distinct);
+    }
+
+    @Test
     void supplyJobsFitTheTradeScreen() {
         for (SupplyJobs.Supply job : SupplyJobs.ALL) {
             assertTrue(job.count() >= 1 && job.count() <= 64 && job.pesos() >= 1 && job.pesos() <= 64, job.toString());
