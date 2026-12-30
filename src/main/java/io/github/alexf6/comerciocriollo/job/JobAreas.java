@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -67,9 +68,14 @@ final class JobAreas extends SavedData {
         return level.getDataStorage().computeIfAbsent(TYPE);
     }
 
+    /** Día visible, el del sol: dormir trae encargos nuevos. */
+    private static long today(Level level) {
+        return JobLogic.dayOf(level.getOverworldClockTime());
+    }
+
     /** Zona de {@code board} con los encargos de hoy. Al crear una se olvidan las de días anteriores. */
     Area today(ServerLevel level, BlockPos board) {
-        long day = JobLogic.dayOf(level.getGameTime());
+        long day = today(level);
         long key = JobLogic.areaOf(board.getX(), board.getZ());
         Area area = byKey.get(key);
         if (area == null || area.day != day) {
@@ -162,8 +168,8 @@ final class JobAreas extends SavedData {
             return offers;
         }
 
-        boolean isToday(long gameTicks) {
-            return JobLogic.dayOf(gameTicks) == day;
+        boolean isCurrent(Level level) {
+            return today(level) == day;
         }
 
         private List<Integer> currentUses() {

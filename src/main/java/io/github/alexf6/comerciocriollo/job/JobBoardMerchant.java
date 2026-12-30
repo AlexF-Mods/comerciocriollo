@@ -60,6 +60,20 @@ final class JobBoardMerchant implements Merchant {
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         areas.setDirty();
+        refreshOtherScreens();
+    }
+
+    /**
+     * Vanilla deja listo el resultado al poner el pago y no vuelve a mirar si quedan usos: sin esto, dos jugadores
+     * cobrarían el último. O(jugadores de la dimensión), solo al completar un encargo.
+     */
+    private void refreshOtherScreens() {
+        for (Player other : player.level().players()) {
+            if (other != player && other.containerMenu instanceof Menu menu && menu.merchant.area == area) {
+                menu.updateSellItem();
+                other.sendMerchantOffers(menu.containerId, area.offers(), 0, 0, false, false);
+            }
+        }
     }
 
     @Override
@@ -93,7 +107,7 @@ final class JobBoardMerchant implements Merchant {
     /** También cierra la pantalla si cambia el día, porque sus ofertas ya no valen. */
     @Override
     public boolean stillValid(Player customer) {
-        return customer == player && area.isToday(customer.level().getGameTime()) && board.isReachableBy(customer);
+        return customer == player && area.isCurrent(customer.level()) && board.isReachableBy(customer);
     }
 
     /**

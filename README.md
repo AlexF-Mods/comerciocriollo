@@ -12,7 +12,7 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 
 ## Encargos
 
-Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compartidos entre todos los jugadores y todos los tableros de la zona. Romper, mover o añadir un tablero cerca no los renueva.
+Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compartidos entre todos los jugadores y todos los tableros de la zona. Romper, mover o añadir un tablero cerca no los renueva. Cambian con el día del mundo, así que dormir trae encargos nuevos; si el ciclo de día está detenido, no cambian.
 
 - **Pedidos**: entrega lo que piden (cosechas, cuero, sopas de `gastronomia`…) y cobra ahí mismo. Cada uno se puede hacer 2 veces al día.
 - **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo. Los pueblos generados antes de esta versión no tienen tablero.
