@@ -29,7 +29,7 @@ Ninguno es obligatorio. Si están instalados:
 | `garage` | El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16) |
 | `musicacriolla` | El tendero vende los cuatro discos (24) |
-| `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón 8–16 |
+| `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón y la Madremonte 8–16 |
 
 ## Configuración
 

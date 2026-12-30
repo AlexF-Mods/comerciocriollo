@@ -9,6 +9,7 @@
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
+- Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte y el Silbón.
 
 ### Cambiado
 - Arte nuevo: comerciantes, peso, ruana, sombrero vueltiao, huevos y tablero de encargos con techo de teja.

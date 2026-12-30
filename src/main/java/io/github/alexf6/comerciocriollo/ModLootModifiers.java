@@ -22,7 +22,9 @@ final class ModLootModifiers {
             myth("mohan"), new PesoDrop(6, 12),
             myth("patasola"), new PesoDrop(6, 12),
             myth("llorona"), new PesoDrop(6, 12),
-            myth("sombreron"), new PesoDrop(8, 16)
+            myth("sombreron"), new PesoDrop(8, 16),
+            myth("madremonte"), new PesoDrop(8, 16),
+            myth("silbon"), new PesoDrop(6, 12)
     );
 
     private ModLootModifiers() {
