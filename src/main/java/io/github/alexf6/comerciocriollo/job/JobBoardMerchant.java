@@ -71,12 +71,12 @@ final class JobBoardMerchant implements Merchant {
         refreshOtherScreens();
     }
 
-    /** Recoger un paquete o un viajero todavía no es cumplir. */
+    /** Recoger un paquete, un guacal o un viajero todavía no es cumplir. */
     private void onTaken(ServerLevel level, ItemStack result) {
         if (result.is(ModItems.TIQUETE)) {
             ViajeroEntity.waitFor(level, board.getBlockPos(), player);
             player.sendSystemMessage(Component.translatable("message.comerciocriollo.traveler.taken"));
-        } else if (!result.is(ModItems.PAQUETE)) {
+        } else if (!result.is(ModItems.PAQUETE) && !result.is(ModItems.GUACAL)) {
             JobAchievements.completedJob(player);
             TownStanding.earn(level, board.getBlockPos(), player, ReputationLevel.SUPPLY_POINTS);
         }

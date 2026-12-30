@@ -62,5 +62,11 @@
   "message.comerciocriollo.traveler.missing": "Your passenger must be within %s blocks of the board",
   "message.comerciocriollo.traveler.paid": "Your passenger arrived! You earned %s pesos",
   "advancements.comerciocriollo.first_passenger.title": "All Aboard!",
-  "advancements.comerciocriollo.first_passenger.description": "Take a passenger from one job board to another in one of your vehicles"
+  "advancements.comerciocriollo.first_passenger.description": "Take a passenger from one job board to another in one of your vehicles",
+  "item.comerciocriollo.guacal": "Cargo Crate",
+  "item.comerciocriollo.guacal.rule": "Too heavy to carry far: put it in a vehicle trunk and take it to a job board at least %s blocks away.",
+  "message.comerciocriollo.cargo.too_heavy": "You cannot ride while carrying crates: put them in the trunk (sneak + right click)",
+  "message.comerciocriollo.cargo.paid": "%s crates delivered! You earned %s pesos",
+  "advancements.comerciocriollo.big_load.title": "Loaded to the Top",
+  "advancements.comerciocriollo.big_load.description": "Hand in 18 cargo crates at once"
 }

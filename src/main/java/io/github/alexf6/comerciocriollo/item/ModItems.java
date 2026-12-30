@@ -2,6 +2,7 @@ package io.github.alexf6.comerciocriollo.item;
 
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
+import io.github.alexf6.comerciocriollo.job.CrateItem;
 import io.github.alexf6.comerciocriollo.job.DeliveryItem;
 import io.github.alexf6.comerciocriollo.job.JobBlocks;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -46,6 +47,9 @@ public final class ModItems {
     public static final Item PAQUETE = register("paquete", props -> new DeliveryItem(props.stacksTo(1)));
     /** Tiquete de un viajero; como el paquete, solo sale de un tablero. */
     public static final Item TIQUETE = register("tiquete", props -> new DeliveryItem(props.stacksTo(1)));
+
+    /** Guacal de carga; como el paquete, solo sale de un tablero. */
+    public static final Item GUACAL = register("guacal", props -> new CrateItem(props.stacksTo(1)));
 
     // Prendas culturales equipables
     public static final Item SOMBRERO_VUELTIAO = registerEquippable(

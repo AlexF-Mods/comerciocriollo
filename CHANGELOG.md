@@ -10,7 +10,8 @@
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
 - Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.
-- Trece logros en una pestaña propia: primer peso, cada comerciante, encargos, entregas, viajeros y confianza.
+- Carga: con `garage` instalado, el tablero ofrece guacales que pesan demasiado para llevarlos a cuestas y viajan en el baúl.
+- Catorce logros en una pestaña propia: primer peso, cada comerciante, encargos, entregas, viajeros, carga y confianza.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 - Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte, el Silbón, la Candileja y el Hombre Caimán.
 

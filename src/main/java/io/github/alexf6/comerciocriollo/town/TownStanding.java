@@ -23,6 +23,9 @@ public final class TownStanding {
 
     /** Suma puntos en el pueblo de {@code board} y avisa si sube de nivel. */
     public static void earn(ServerLevel level, BlockPos board, Player player, int points) {
+        if (points <= 0) {
+            return;
+        }
         ReputationLevel before = levelAt(level, board, player);
         TownReputation.of(level).earn(board, player.getUUID(), points);
         ReputationLevel after = levelAt(level, board, player);

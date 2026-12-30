@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "garage"
+      ]
+    }
+  ],
+  "parent": "comerciocriollo:first_passenger",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:guacal"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.big_load.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.big_load.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -33,6 +33,13 @@ class ReputationLevelTest {
     }
 
     @Test
+    void cargoGivesAPointForEverySixCrates() {
+        assertEquals(0, ReputationLevel.cargoPoints(-6));
+        assertEquals(0, ReputationLevel.cargoPoints(5));
+        assertEquals(6, ReputationLevel.cargoPoints(36));
+    }
+
+    @Test
     void aDeliveryAlwaysJoinsTwoDifferentTowns() {
         assertTrue(2 * ReputationLevel.TOWN_RADIUS < JobLogic.MIN_DELIVERY_DISTANCE);
     }

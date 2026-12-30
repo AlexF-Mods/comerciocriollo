@@ -19,6 +19,10 @@ public final class JobLogic {
     public static final int DEPOSIT = 4;
     public static final int MAX_DELIVERY_PAY = 40;
 
+    /** Pesos que se dejan por cada guacal; hasta el viaje más corto paga más. */
+    public static final int CRATE_DEPOSIT = 1;
+    public static final int MAX_CRATE_PAY = 7;
+
     /** Lo que espera un viajero desde que se toma su tiquete: tres días de Minecraft. */
     public static final long TRAVELER_PATIENCE_TICKS = 3 * TICKS_PER_DAY;
     /** Distancia máxima, en bloques, entre el viajero y el tablero donde se cobra: el vehículo no cabe en la plaza. */
@@ -26,6 +30,8 @@ public final class JobLogic {
 
     private static final int BASE_DELIVERY_PAY = 8;
     private static final int BLOCKS_PER_EXTRA_PESO = 50;
+    private static final int BASE_CRATE_PAY = 3;
+    private static final int BLOCKS_PER_EXTRA_CRATE_PESO = 350;
 
     private JobLogic() {
     }
@@ -46,6 +52,15 @@ public final class JobLogic {
     /** Pesos por llevar a un viajero a {@code distance} bloques: una vez y media lo de un paquete. */
     public static int passengerPay(double distance) {
         return deliveryPay(distance) * 3 / 2;
+    }
+
+    /** Pesos por cada guacal llevado a {@code distance} bloques; 0 si está demasiado cerca o no es un número. */
+    public static int cratePay(double distance) {
+        if (!(distance >= MIN_DELIVERY_DISTANCE)) {
+            return 0;
+        }
+        double pay = BASE_CRATE_PAY + Math.floor((distance - MIN_DELIVERY_DISTANCE) / BLOCKS_PER_EXTRA_CRATE_PESO);
+        return (int) Math.min(MAX_CRATE_PAY, pay);
     }
 
     /** Clave de la zona que contiene la columna ({@code x}, {@code z}), en bloques. */

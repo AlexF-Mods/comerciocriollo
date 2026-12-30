@@ -28,9 +28,7 @@ final class HandIn {
     static void at(ServerLevel level, BlockPos board, Player player, ItemStack stack) {
         boolean ticket = stack.is(ModItems.TIQUETE);
         Delivery delivery = stack.get(Delivery.COMPONENT);
-        double distance = delivery != null && delivery.origin().dimension() == level.dimension()
-                ? JobBoardBlockEntity.horizontalDistance(delivery.origin().pos(), board)
-                : 0;
+        double distance = distance(level, delivery, board);
         int pay = ticket ? JobLogic.passengerPay(distance) : JobLogic.deliveryPay(distance);
         if (pay == 0) {
             player.sendOverlayMessage(Component.translatable(ticket
@@ -49,9 +47,7 @@ final class HandIn {
         }
         // Se consume siempre, también en creativo: es el recibo del pago
         stack.shrink(1);
-        player.getInventory().placeItemBackInInventory(
-                new ItemStack(ModItems.PESO_COLOMBIANO, pay), Prediction.SERVER_ONLY);
-        level.playSound(null, board, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
+        pay(level, board, player, pay);
         player.sendOverlayMessage(Component.translatable(ticket
                 ? "message.comerciocriollo.traveler.paid"
                 : "message.comerciocriollo.delivery.paid", pay));
@@ -63,5 +59,22 @@ final class HandIn {
         int points = ticket ? ReputationLevel.PASSENGER_POINTS : ReputationLevel.DELIVERY_POINTS;
         TownStanding.earn(level, delivery.origin().pos(), player, points);
         TownStanding.earn(level, board, player, points);
+    }
+
+    /** Bloques entre el origen y {@code board}; 0, que no paga, sin datos o en otra dimensión. */
+    static double distance(ServerLevel level, Delivery delivery, BlockPos board) {
+        return delivery != null && delivery.origin().dimension() == level.dimension()
+                ? JobBoardBlockEntity.horizontalDistance(delivery.origin().pos(), board)
+                : 0;
+    }
+
+    /** Entrega los pesos en pilas válidas; lo que no quepa cae a los pies. */
+    static void pay(ServerLevel level, BlockPos board, Player player, int pesos) {
+        int stackSize = ModItems.PESO_COLOMBIANO.getDefaultMaxStackSize();
+        for (int left = pesos; left > 0; left -= stackSize) {
+            player.getInventory().placeItemBackInInventory(
+                    new ItemStack(ModItems.PESO_COLOMBIANO, Math.min(left, stackSize)), Prediction.SERVER_ONLY);
+        }
+        level.playSound(null, board, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
     }
 }

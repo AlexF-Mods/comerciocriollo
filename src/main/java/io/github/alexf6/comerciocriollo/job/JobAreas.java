@@ -45,6 +45,8 @@ final class JobAreas extends SavedData {
     private static final int SUPPLY_USES = 2;
     private static final int PACKAGES = 4;
     private static final int PASSENGERS = 3;
+    /** Llena el baúl del Yipao; en la moto caben 9. */
+    private static final int CRATES = 36;
     /** Se busca alrededor de un punto alejado, para no encontrar el pueblo de esta misma zona. */
     private static final int SEARCH_OFFSET = 1_000;
     private static final int SEARCH_DIRECTIONS = 4;
@@ -95,7 +97,7 @@ final class JobAreas extends SavedData {
     private static MerchantOffers buildOffers(ServerLevel level, BlockPos board, Area area) {
         MerchantOffers list = new MerchantOffers();
         Delivery delivery = new Delivery(GlobalPos.of(level.dimension(), board), area.destination);
-        list.add(tripOffer(ModItems.PAQUETE, delivery, PACKAGES));
+        list.add(tripOffer(ModItems.PAQUETE, delivery, JobLogic.DEPOSIT, PACKAGES));
 
         List<MerchantOffer> supplies = availableSupplies();
         for (int index : JobLogic.pick(JobLogic.seed(area.day, area.key), supplies.size(), SUPPLY_JOBS)) {
@@ -103,7 +105,8 @@ final class JobAreas extends SavedData {
         }
         // Siempre al final: los usos se guardan por posición y quitar o poner garage no debe mover los demás
         if (GarageVehicles.isInstalled()) {
-            list.add(tripOffer(ModItems.TIQUETE, delivery, PASSENGERS));
+            list.add(tripOffer(ModItems.TIQUETE, delivery, JobLogic.DEPOSIT, PASSENGERS));
+            list.add(tripOffer(ModItems.GUACAL, delivery, JobLogic.CRATE_DEPOSIT, CRATES));
         }
         for (int i = 0; i < Math.min(area.uses.length, list.size()); i++) {
             MerchantOffer offer = list.get(i);
@@ -114,10 +117,10 @@ final class JobAreas extends SavedData {
         return list;
     }
 
-    private static MerchantOffer tripOffer(Item item, Delivery delivery, int uses) {
+    private static MerchantOffer tripOffer(Item item, Delivery delivery, int deposit, int uses) {
         ItemStack result = new ItemStack(item);
         result.set(Delivery.COMPONENT, delivery);
-        return new MerchantOffer(new ItemCost(ModItems.PESO_COLOMBIANO, JobLogic.DEPOSIT), result, uses, 0, 0.0F);
+        return new MerchantOffer(new ItemCost(ModItems.PESO_COLOMBIANO, deposit), result, uses, 0, 0.0F);
     }
 
     private static List<MerchantOffer> availableSupplies() {

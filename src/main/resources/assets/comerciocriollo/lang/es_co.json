@@ -62,5 +62,11 @@
   "message.comerciocriollo.traveler.missing": "Tu viajero debe estar a %s bloques o menos del tablero",
   "message.comerciocriollo.traveler.paid": "¡Tu viajero llegó! Ganaste %s pesos",
   "advancements.comerciocriollo.first_passenger.title": "¡Súbase que hay puesto!",
-  "advancements.comerciocriollo.first_passenger.description": "Lleva a un viajero de un tablero a otro en uno de tus vehículos"
+  "advancements.comerciocriollo.first_passenger.description": "Lleva a un viajero de un tablero a otro en uno de tus vehículos",
+  "item.comerciocriollo.guacal": "Guacal de carga",
+  "item.comerciocriollo.guacal.rule": "Pesa mucho para llevarlo a cuestas: ponlo en el baúl de un vehículo y llévalo a un tablero a %s bloques o más.",
+  "message.comerciocriollo.cargo.too_heavy": "No puedes montar con guacales encima: ponlos en el baúl (agacharse + clic derecho)",
+  "message.comerciocriollo.cargo.paid": "¡%s guacales entregados! Ganaste %s pesos",
+  "advancements.comerciocriollo.big_load.title": "Cargado hasta el techo",
+  "advancements.comerciocriollo.big_load.description": "Entrega 18 guacales de una sola vez"
 }

@@ -16,6 +16,7 @@ public enum ReputationLevel {
     public static final int DELIVERY_POINTS = 2;
     /** Puntos por llevar a un viajero, en los dos pueblos. */
     public static final int PASSENGER_POINTS = 3;
+    private static final int CRATES_PER_POINT = 6;
     /** Tope de puntos guardados: muy por encima del último nivel y lejos de desbordar un {@code int}. */
     public static final int MAX_POINTS = 1_000_000;
     /**
@@ -59,6 +60,11 @@ public enum ReputationLevel {
             }
         }
         return reached;
+    }
+
+    /** Puntos por entregar {@code crates} guacales juntos, en los dos pueblos: uno por cada seis. */
+    public static int cargoPoints(int crates) {
+        return Math.max(0, crates) / CRATES_PER_POINT;
     }
 
     /** Suma sin pasar de {@link #MAX_POINTS} ni bajar de cero. */

@@ -7,7 +7,16 @@ import net.minecraft.world.entity.player.Player;
 /** Logros del tablero de encargos. */
 final class JobAchievements {
 
+    /** Guacales de una sola entrega: el doble de lo que cabe en la moto. */
+    private static final int BIG_LOAD = 18;
+
     private JobAchievements() {
+    }
+
+    static void deliveredCargo(Player player, int crates) {
+        if (crates >= BIG_LOAD) {
+            ModAchievements.award(player, "big_load");
+        }
     }
 
     static void droveTraveler(Player player) {

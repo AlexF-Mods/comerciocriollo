@@ -38,6 +38,16 @@ class JobLogicTest {
     }
 
     @Test
+    void everyCrateReturnsMoreThanItsDeposit() {
+        assertEquals(0, JobLogic.cratePay(299.9));
+        assertEquals(0, JobLogic.cratePay(Double.NaN));
+        assertEquals(3, JobLogic.cratePay(300));
+        assertTrue(JobLogic.cratePay(300) > JobLogic.CRATE_DEPOSIT);
+        assertEquals(5, JobLogic.cratePay(1_000));
+        assertEquals(JobLogic.MAX_CRATE_PAY, JobLogic.cratePay(Double.POSITIVE_INFINITY));
+    }
+
+    @Test
     void aWaitingPassengerIsNeverCloseToABoardThatPays() {
         assertTrue(JobLogic.TRAVELER_ARRIVAL_RADIUS < JobLogic.MIN_DELIVERY_DISTANCE / 2);
     }
