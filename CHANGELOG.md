@@ -10,7 +10,12 @@
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 
+### Cambiado
+- Arte nuevo: comerciantes, peso, ruana, sombrero vueltiao, huevos y tablero de encargos con techo de teja.
+
 ### Corregido
+- El sombrero vueltiao se ve como un sombrero con ala; antes tapaba la cara de quien lo llevaba.
+- La espalda del canasto de los vendedores mostraba píxeles de las piernas.
 - Dos jugadores ya no pueden cobrar a la vez el último uso de un encargo, y las pantallas abiertas se actualizan.
 - Dormir hasta el día siguiente trae encargos nuevos.
 - Romper y volver a poner un tablero ya no renueva los encargos del día: los comparte toda la zona y se guardan con el mundo.

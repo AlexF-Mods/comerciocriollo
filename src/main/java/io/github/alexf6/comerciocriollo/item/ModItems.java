@@ -33,8 +33,6 @@ import java.util.stream.Stream;
 /** Registro del peso, las prendas de comercio y los huevos generadores de los comerciantes. */
 public final class ModItems {
 
-    private static final ResourceKey<EquipmentAsset> SOMBRERO_VUELTIAO_ASSET =
-            ResourceKey.create(EquipmentAssets.ROOT_ID, ComercioCriolloMod.id("sombrero_vueltiao"));
     private static final ResourceKey<EquipmentAsset> RUANA_ASSET =
             ResourceKey.create(EquipmentAssets.ROOT_ID, ComercioCriolloMod.id("ruana"));
 
@@ -49,7 +47,7 @@ public final class ModItems {
 
     // Prendas culturales equipables
     public static final Item SOMBRERO_VUELTIAO = registerEquippable(
-            "sombrero_vueltiao", EquipmentSlot.HEAD, SOMBRERO_VUELTIAO_ASSET, 220);
+            "sombrero_vueltiao", EquipmentSlot.HEAD, null, 220);
     public static final Item RUANA = registerEquippable(
             "ruana", EquipmentSlot.CHEST, RUANA_ASSET, 320);
 
@@ -90,22 +88,21 @@ public final class ModItems {
         return register(name, p -> new FolkLoreItem(p, "item.comerciocriollo." + name + ".desc"));
     }
 
+    /** Con {@code assetKey} nulo, vanilla dibuja en la cabeza el modelo del propio ítem. */
     private static Item registerEquippable(
             String name,
             EquipmentSlot slot,
             ResourceKey<EquipmentAsset> assetKey,
             int durability
     ) {
+        Equippable.Builder equippable = Equippable.builder(slot).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER);
+        if (assetKey != null) {
+            equippable.setAsset(assetKey);
+        }
         return register(name, props -> new FolkLoreItem(
                 props.stacksTo(1)
                         .durability(durability)
-                        .component(
-                                DataComponents.EQUIPPABLE,
-                                Equippable.builder(slot)
-                                        .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
-                                        .setAsset(assetKey)
-                                        .build()
-                        ),
+                        .component(DataComponents.EQUIPPABLE, equippable.build()),
                 "item.comerciocriollo." + name + ".desc"
         ));
     }

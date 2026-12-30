@@ -1,0 +1,144 @@
+{
+  "textures": {
+    "hat": "comerciocriollo:item/sombrero_vueltiao_puesto",
+    "particle": "comerciocriollo:item/sombrero_vueltiao"
+  },
+  "elements": [
+    {
+      "from": [
+        -4.8,
+        12.16,
+        -4.8
+      ],
+      "to": [
+        20.8,
+        13.76,
+        20.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            4.0,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            4.0,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            4.0,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            4.0,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            4.0
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#hat"
+        }
+      }
+    },
+    {
+      "from": [
+        0.48,
+        13.76,
+        0.48
+      ],
+      "to": [
+        15.52,
+        19.84,
+        15.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.0
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.0
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.0
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.0
+          ],
+          "texture": "#hat"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            0.0,
+            12.25,
+            2.25
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#hat"
+        }
+      }
+    }
+  ]
+}

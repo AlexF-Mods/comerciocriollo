@@ -65,7 +65,7 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
                 PartPose.offset(0.0F, 0.0F, 0.0F));
 
         root.addOrReplaceChild("vendor_basket",
-                CubeListBuilder.create().texOffs(44, 17).addBox(-3.5F, 1.0F, 3.0F, 7.0F, 8.0F, 4.0F),
+                CubeListBuilder.create().texOffs(16, 54).addBox(-3.5F, 1.0F, 3.0F, 7.0F, 8.0F, 4.0F),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
 
         CubeListBuilder arm = CubeListBuilder.create().texOffs(44, 29).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 11.0F, 4.0F);
@@ -76,7 +76,7 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
         root.addOrReplaceChild("right_leg", leg, PartPose.offset(-2.0F, 12.0F, 0.0F));
         root.addOrReplaceChild("left_leg", leg, PartPose.offset(2.0F, 12.0F, 0.0F));
 
-        return LayerDefinition.create(mesh, 64, 64);
+        return LayerDefinition.create(mesh, 64, 80);
     }
 
     @Override

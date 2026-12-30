@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "comerciocriollo:item/sombrero_vueltiao"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "head",
+        "model": {
+          "type": "minecraft:model",
+          "model": "comerciocriollo:item/sombrero_vueltiao_puesto"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "comerciocriollo:item/sombrero_vueltiao"
+    }
   }
 }
