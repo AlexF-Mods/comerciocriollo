@@ -1,0 +1,62 @@
+package io.github.alexf6.comerciocriollo;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import io.github.alexf6.comerciocriollo.logic.JobLogic;
+import io.github.alexf6.comerciocriollo.logic.SupplyJobs;
+import java.util.Arrays;
+import java.util.stream.LongStream;
+import org.junit.jupiter.api.Test;
+
+class JobLogicTest {
+
+    @Test
+    void deliveryPaysNothingWhenTooCloseAndGrowsUpToTheCap() {
+        assertEquals(0, JobLogic.deliveryPay(-1));
+        assertEquals(0, JobLogic.deliveryPay(299.9));
+        assertEquals(0, JobLogic.deliveryPay(Double.NaN));
+        assertEquals(8, JobLogic.deliveryPay(300));
+        assertEquals(22, JobLogic.deliveryPay(1_000));
+        assertEquals(JobLogic.MAX_DELIVERY_PAY, JobLogic.deliveryPay(1e9));
+        assertEquals(JobLogic.MAX_DELIVERY_PAY, JobLogic.deliveryPay(Double.POSITIVE_INFINITY));
+    }
+
+    @Test
+    void everyValidDeliveryReturnsMoreThanTheDeposit() {
+        assertTrue(JobLogic.deliveryPay(JobLogic.MIN_DELIVERY_DISTANCE) > JobLogic.DEPOSIT);
+    }
+
+    @Test
+    void jobsAreDistinctStableAndInRange() {
+        for (long seed = 0; seed < 200; seed++) {
+            int[] jobs = JobLogic.pick(seed, 18, 4);
+            assertArrayEquals(jobs, JobLogic.pick(seed, 18, 4));
+            assertEquals(4, Arrays.stream(jobs).distinct().count());
+            assertTrue(Arrays.stream(jobs).allMatch(i -> i >= 0 && i < 18));
+        }
+        assertEquals(2, JobLogic.pick(1, 2, 4).length);
+        assertEquals(0, JobLogic.pick(1, 0, 4).length);
+        assertEquals(0, JobLogic.pick(1, 5, -1).length);
+    }
+
+    @Test
+    void jobsChangeWithTheDay() {
+        long different = LongStream.range(0, 50)
+                .filter(day -> !Arrays.equals(JobLogic.pick(JobLogic.seed(day, 77), 18, 4),
+                        JobLogic.pick(JobLogic.seed(day + 1, 77), 18, 4)))
+                .count();
+        assertTrue(different >= 45, "solo cambian " + different + " de 50 días");
+        assertEquals(0, JobLogic.dayOf(23_999));
+        assertEquals(1, JobLogic.dayOf(24_000));
+    }
+
+    @Test
+    void supplyJobsFitTheTradeScreen() {
+        for (SupplyJobs.Supply job : SupplyJobs.ALL) {
+            assertTrue(job.count() >= 1 && job.count() <= 64 && job.pesos() >= 1 && job.pesos() <= 64, job.toString());
+        }
+        assertEquals(SupplyJobs.ALL.size(), SupplyJobs.ALL.stream().map(SupplyJobs.Supply::item).distinct().count());
+    }
+}

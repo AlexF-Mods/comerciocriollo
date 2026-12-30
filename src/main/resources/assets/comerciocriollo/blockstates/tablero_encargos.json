@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "comerciocriollo:block/tablero_encargos"
+    },
+    "facing=east": {
+      "model": "comerciocriollo:block/tablero_encargos",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "comerciocriollo:block/tablero_encargos",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "comerciocriollo:block/tablero_encargos",
+      "y": 270
+    }
+  }
+}

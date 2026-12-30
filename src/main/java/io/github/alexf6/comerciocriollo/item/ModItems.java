@@ -2,6 +2,8 @@ package io.github.alexf6.comerciocriollo.item;
 
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
+import io.github.alexf6.comerciocriollo.job.JobBlocks;
+import io.github.alexf6.comerciocriollo.job.PackageItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -14,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -38,6 +41,12 @@ public final class ModItems {
     // Materiales de fauna
     public static final Item PESO_COLOMBIANO = registerSimple("peso_colombiano");
 
+    // Encargos
+    public static final Item TABLERO_ENCARGOS = register(
+            "tablero_encargos", props -> new BlockItem(JobBlocks.BOARD, props.useBlockDescriptionPrefix()));
+    /** Solo sale de un tablero, que le pone su origen; por eso no está en las pestañas creativas. */
+    public static final Item PAQUETE = register("paquete", props -> new PackageItem(props.stacksTo(1)));
+
     // Prendas culturales equipables
     public static final Item SOMBRERO_VUELTIAO = registerEquippable(
             "sombrero_vueltiao", EquipmentSlot.HEAD, SOMBRERO_VUELTIAO_ASSET, 220);
@@ -58,6 +67,9 @@ public final class ModItems {
     private static final List<Item> MATERIAL_ITEMS = List.of(
             PESO_COLOMBIANO
     );
+    private static final List<Item> BLOCK_ITEMS = List.of(
+            TABLERO_ENCARGOS
+    );
     private static final List<Item> GEAR_ITEMS = List.of(
             SOMBRERO_VUELTIAO,
             RUANA
@@ -67,7 +79,7 @@ public final class ModItems {
             VENDEDOR_AMBULANTE_SPAWN_EGG,
             MECANICO_SPAWN_EGG
     );
-    private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
+    private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, BLOCK_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
             .flatMap(List::stream)
             .toList();
 
@@ -125,6 +137,8 @@ public final class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register(tab -> MATERIAL_ITEMS.forEach(tab::accept));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(tab -> BLOCK_ITEMS.forEach(tab::accept));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register(tab -> GEAR_ITEMS.forEach(tab::accept));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)

@@ -11,5 +11,12 @@
   "item.comerciocriollo.ruana": "Ruana tradicional",
   "item.comerciocriollo.ruana.desc": "Protege del congelamiento y otorga Resistencia en frío o de noche.",
   "item.comerciocriollo.tendero_spawn_egg": "Generar tendero de barrio",
-  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Generar vendedor ambulante"
+  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Generar vendedor ambulante",
+  "block.comerciocriollo.tablero_encargos": "Tablero de encargos",
+  "item.comerciocriollo.paquete": "Paquete",
+  "item.comerciocriollo.paquete.rule": "Llevalo a otro tablero de encargos a %s bloques o más. Más lejos paga más.",
+  "item.comerciocriollo.paquete.origin": "Recogido en x %s, z %s",
+  "item.comerciocriollo.paquete.destination": "Pueblo sugerido: x %s, z %s",
+  "message.comerciocriollo.delivery.too_close": "Entregá esto en un tablero a %s bloques o más de donde lo recogiste",
+  "message.comerciocriollo.delivery.paid": "¡Entregado! Ganaste %s pesos"
 }

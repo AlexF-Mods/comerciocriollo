@@ -3,6 +3,8 @@ package io.github.alexf6.comerciocriollo;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
 import io.github.alexf6.comerciocriollo.entity.ModSpawns;
 import io.github.alexf6.comerciocriollo.item.ModItems;
+import io.github.alexf6.comerciocriollo.job.Delivery;
+import io.github.alexf6.comerciocriollo.job.JobBlocks;
 import io.github.alexf6.comerciocriollo.item.ModPlayerEffects;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -18,6 +20,8 @@ public class ComercioCriolloMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ComercioCriolloConfig.load();
+        Delivery.init();
+        JobBlocks.init();
         ModEntities.init();
         ModItems.init();
         ModSpawns.init();

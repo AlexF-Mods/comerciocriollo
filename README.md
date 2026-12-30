@@ -6,8 +6,16 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 - **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres y la **ruana**.
 - **Vendedor ambulante (`vendedor_ambulante`)**: de frutas o de café. Vende el **sombrero vueltiao**.
 - **Mecánico (`mecanico`)**: vende vehículos armados y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
+- **Tablero de encargos (`tablero_encargos`)**: trabajos pagados en pesos que cambian cada día. Está en la plaza de `pueblocriollo` y se puede fabricar (4 tablones, papel, 1 peso y 2 palos).
 - **Ruana (`ruana`)**: evita el congelamiento y da Resistencia de noche o en biomas fríos.
 - **Sombrero vueltiao (`sombrero_vueltiao`)**: Suerte, Velocidad bajo el sol y 25 % de descuento con estos comerciantes.
+
+## Encargos
+
+Cada tablero ofrece cada día 4 pedidos y 4 paquetes, compartidos entre todos los jugadores.
+
+- **Pedidos**: entrega lo que piden (cosechas, cuero, sopas de `gastronomia`…) y cobra ahí mismo. Cada uno se puede hacer 2 veces al día.
+- **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo. Los pueblos generados antes de esta versión no tienen tablero.
 
 ## Con otros mods
 
@@ -17,6 +25,7 @@ Ninguno es obligatorio. Si están instalados:
 |---|---|
 | `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum. Sin él, el vendedor de frutas ofrece fruta vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
+| `pueblocriollo` | Pone un tablero en cada plaza y es el destino que sugieren los paquetes |
 | `garage` | El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16) |
 | `musicacriolla` | El tendero vende los cuatro discos (24) |

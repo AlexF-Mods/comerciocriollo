@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "P$P",
+    "S S"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "A": "minecraft:paper",
+    "$": "comerciocriollo:peso_colombiano",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "comerciocriollo:tablero_encargos",
+    "count": 1
+  }
+}

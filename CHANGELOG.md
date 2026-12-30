@@ -8,6 +8,7 @@
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
+- Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 
 ### Corregido
 - El tendero y el vendedor reponen existencias cada medio día; antes se agotaban para siempre.

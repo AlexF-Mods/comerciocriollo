@@ -11,5 +11,12 @@
   "item.comerciocriollo.ruana": "Traditional Ruana",
   "item.comerciocriollo.ruana.desc": "Prevents freezing and grants Resistance in cold biomes or at night.",
   "item.comerciocriollo.tendero_spawn_egg": "Neighborhood Shopkeeper Spawn Egg",
-  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Street Vendor Spawn Egg"
+  "item.comerciocriollo.vendedor_ambulante_spawn_egg": "Street Vendor Spawn Egg",
+  "block.comerciocriollo.tablero_encargos": "Job Board",
+  "item.comerciocriollo.paquete": "Package",
+  "item.comerciocriollo.paquete.rule": "Take it to another job board at least %s blocks away. Farther pays more.",
+  "item.comerciocriollo.paquete.origin": "Picked up at x %s, z %s",
+  "item.comerciocriollo.paquete.destination": "Suggested town: x %s, z %s",
+  "message.comerciocriollo.delivery.too_close": "Deliver this to a job board at least %s blocks from where you picked it up",
+  "message.comerciocriollo.delivery.paid": "Delivered! You earned %s pesos"
 }
