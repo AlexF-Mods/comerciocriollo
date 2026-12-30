@@ -25,6 +25,21 @@ public final class OptionalItems {
         return find("faunacriolla", path);
     }
 
+    /** Vehículo de {@code garage}; vacío si no está instalado. */
+    public static Optional<Item> vehicle(String path) {
+        return find("garage", path);
+    }
+
+    /** Disco de {@code musicacriolla}; vacío si no está instalado. */
+    public static Optional<Item> music(String path) {
+        return find("musicacriolla", path);
+    }
+
+    /** Mueble de {@code homestead}; vacío si no está instalado. */
+    public static Optional<Item> furniture(String path) {
+        return find("homestead", path);
+    }
+
     private static Optional<Item> find(String namespace, String path) {
         return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(namespace, path));
     }

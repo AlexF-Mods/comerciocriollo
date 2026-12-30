@@ -30,6 +30,13 @@ public final class ModEntities {
                     .clientTrackingRange(8)
     );
 
+    public static final EntityType<MecanicoEntity> MECANICO = register(
+            "mecanico",
+            EntityType.Builder.of(MecanicoEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
     private ModEntities() {
     }
 
@@ -41,5 +48,6 @@ public final class ModEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(TENDERO, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VENDEDOR_AMBULANTE, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MECANICO, FolkMerchantEntity.createAttributes());
     }
 }

@@ -6,6 +6,8 @@
 - Peso colombiano, tendero, vendedor ambulante, ruana y sombrero vueltiao, separados de `mitosyfauna`.
 - La comida y las plumas que venden salen de `gastronomia` y `faunacriolla` si están instalados; el vendedor de frutas ofrece fruta vanilla si no.
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
+- Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
+- El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 
 ### Corregido
 - El tendero y el vendedor reponen existencias cada medio día; antes se agotaban para siempre.

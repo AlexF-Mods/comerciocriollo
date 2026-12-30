@@ -18,6 +18,7 @@ public class ComercioCriolloClient implements ClientModInitializer {
     private static final Identifier TENDERO_TEX = ComercioCriolloMod.id("textures/entity/tendero.png");
     private static final Identifier VENDEDOR_FRUTAS_TEX = ComercioCriolloMod.id("textures/entity/vendedor_frutas.png");
     private static final Identifier VENDEDOR_CAFE_TEX = ComercioCriolloMod.id("textures/entity/vendedor_cafe.png");
+    private static final Identifier MECANICO_TEX = ComercioCriolloMod.id("textures/entity/mecanico.png");
 
     @Override
     public void onInitializeClient() {
@@ -26,6 +27,11 @@ public class ComercioCriolloClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.TENDERO, ctx -> new FolkMobRenderer<>(
                 ctx, new ComercianteModel(ctx.bakeLayer(ComercianteModel.LAYER)), 0.5F,
                 state -> TENDERO_TEX,
+                (entity, state) -> state.isVendor = false
+        ));
+        EntityRendererRegistry.register(ModEntities.MECANICO, ctx -> new FolkMobRenderer<>(
+                ctx, new ComercianteModel(ctx.bakeLayer(ComercianteModel.LAYER)), 0.5F,
+                state -> MECANICO_TEX,
                 (entity, state) -> state.isVendor = false
         ));
         EntityRendererRegistry.register(ModEntities.VENDEDOR_AMBULANTE, ctx -> new FolkMobRenderer<>(

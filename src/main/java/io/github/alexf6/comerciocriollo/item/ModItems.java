@@ -48,6 +48,7 @@ public final class ModItems {
     public static final Item TENDERO_SPAWN_EGG = registerSpawnEgg("tendero_spawn_egg", ModEntities.TENDERO);
     public static final Item VENDEDOR_AMBULANTE_SPAWN_EGG =
             registerSpawnEgg("vendedor_ambulante_spawn_egg", ModEntities.VENDEDOR_AMBULANTE);
+    public static final Item MECANICO_SPAWN_EGG = registerSpawnEgg("mecanico_spawn_egg", ModEntities.MECANICO);
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -63,7 +64,8 @@ public final class ModItems {
     );
     private static final List<Item> SPAWN_EGG_ITEMS = List.of(
             TENDERO_SPAWN_EGG,
-            VENDEDOR_AMBULANTE_SPAWN_EGG
+            VENDEDOR_AMBULANTE_SPAWN_EGG,
+            MECANICO_SPAWN_EGG
     );
     private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
             .flatMap(List::stream)

@@ -2,6 +2,8 @@
   "itemGroup.comerciocriollo.comerciocriollo": "Comercio Criollo",
   "entity.comerciocriollo.tendero": "Neighborhood Shopkeeper",
   "entity.comerciocriollo.vendedor_ambulante": "Street Vendor",
+  "entity.comerciocriollo.mecanico": "Town Mechanic",
+  "item.comerciocriollo.mecanico_spawn_egg": "Town Mechanic Spawn Egg",
   "item.comerciocriollo.peso_colombiano": "Colombian Peso",
   "item.comerciocriollo.peso_colombiano.desc": "Local currency accepted by shopkeepers and street vendors.",
   "item.comerciocriollo.sombrero_vueltiao": "Sombrero Vueltiao",

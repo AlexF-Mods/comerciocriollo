@@ -5,6 +5,7 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 - **Peso colombiano (`peso_colombiano`)**: se cambia por esmeraldas con el tendero.
 - **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres y la **ruana**.
 - **Vendedor ambulante (`vendedor_ambulante`)**: de frutas o de café. Vende el **sombrero vueltiao**.
+- **Mecánico (`mecanico`)**: vende vehículos armados y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
 - **Ruana (`ruana`)**: evita el congelamiento y da Resistencia de noche o en biomas fríos.
 - **Sombrero vueltiao (`sombrero_vueltiao`)**: Suerte, Velocidad bajo el sol y 25 % de descuento con estos comerciantes.
 
@@ -16,6 +17,9 @@ Ninguno es obligatorio. Si están instalados:
 |---|---|
 | `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum. Sin él, el vendedor de frutas ofrece fruta vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
+| `garage` | El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
+| `homestead` | El tendero vende sillas Rimax (6) y hamacas (16) |
+| `musicacriolla` | El tendero vende los cuatro discos (24) |
 | `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón 8–16 |
 
 ## Configuración
