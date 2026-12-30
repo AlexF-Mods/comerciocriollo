@@ -1,0 +1,32 @@
+{
+  "parent": "comerciocriollo:root",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:peso_colombiano"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.first_peso.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.first_peso.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "comerciocriollo:peso_colombiano"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

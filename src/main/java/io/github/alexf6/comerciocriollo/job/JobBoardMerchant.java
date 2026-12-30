@@ -1,5 +1,6 @@
 package io.github.alexf6.comerciocriollo.job;
 
+import io.github.alexf6.comerciocriollo.item.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -60,6 +61,9 @@ final class JobBoardMerchant implements Merchant {
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         areas.setDirty();
+        if (!offer.getResult().is(ModItems.PAQUETE)) {  // Recoger un paquete todavía no es cumplir
+            JobAchievements.completedJob(player);
+        }
         refreshOtherScreens();
     }
 

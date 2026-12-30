@@ -1,0 +1,34 @@
+{
+  "parent": "comerciocriollo:first_peso",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.mechanic.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.mechanic.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "comerciocriollo:mecanico"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

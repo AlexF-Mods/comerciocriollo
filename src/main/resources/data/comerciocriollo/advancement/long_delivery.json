@@ -1,0 +1,25 @@
+{
+  "parent": "comerciocriollo:first_delivery",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.long_delivery.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.long_delivery.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:peso_colombiano"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.root.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/yellow_terracotta",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

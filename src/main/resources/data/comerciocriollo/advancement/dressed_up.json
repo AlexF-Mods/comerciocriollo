@@ -1,0 +1,41 @@
+{
+  "parent": "comerciocriollo:shopkeeper",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:sombrero_vueltiao"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.dressed_up.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.dressed_up.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "head": {
+                "items": "comerciocriollo:sombrero_vueltiao"
+              },
+              "chest": {
+                "items": "comerciocriollo:ruana"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "comerciocriollo:first_peso",
+  "display": {
+    "icon": {
+      "id": "minecraft:apple"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.peddler.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.peddler.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "comerciocriollo:vendedor_ambulante"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "comerciocriollo:first_peso",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.shopkeeper.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.shopkeeper.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "comerciocriollo:tendero"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "comerciocriollo:first_job",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:paquete"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.first_delivery.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.first_delivery.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

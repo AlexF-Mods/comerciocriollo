@@ -8,13 +8,15 @@
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
+- Diez logros en una pestaña propia: primer peso, cada comerciante, encargos y entregas.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
-- Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte y el Silbón.
+- Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte, el Silbón, la Candileja y el Hombre Caimán.
 
 ### Cambiado
 - Arte nuevo: comerciantes, peso, ruana, sombrero vueltiao, huevos y tablero de encargos con techo de teja.
 
 ### Corregido
+- Los aldeanos y animales ya no intentan atravesar el tablero de encargos: lo rodean.
 - El sombrero vueltiao se ve como un sombrero con ala; antes tapaba la cara de quien lo llevaba.
 - La espalda del canasto de los vendedores mostraba píxeles de las piernas.
 - Dos jugadores ya no pueden cobrar a la vez el último uso de un encargo, y las pantallas abiertas se actualizan.
