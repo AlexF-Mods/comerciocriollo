@@ -3,13 +3,17 @@ package io.github.alexf6.comerciocriollo.client;
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
 import io.github.alexf6.comerciocriollo.client.model.ComercianteModel;
 import io.github.alexf6.comerciocriollo.client.renderer.FolkMobRenderer;
+import io.github.alexf6.comerciocriollo.client.renderer.FolkRenderState;
+import io.github.alexf6.comerciocriollo.entity.FolkMerchantEntity;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
 import io.github.alexf6.comerciocriollo.entity.VendedorAmbulanteEntity;
 import java.util.Locale;
+import java.util.function.Consumer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
 
 /**
  * Inicializador cliente de Comercio Criollo: registra capas geométricas 3D y renderizadores de entidades.
@@ -44,6 +48,12 @@ public class ComercioCriolloClient implements ClientModInitializer {
                     state.hasPack = true;
                 }
         ));
+        registerSeller(ModEntities.PANADERA, "panadera", state -> state.hasApron = true);
+        registerSeller(ModEntities.PESCADOR, "pescador", state -> {
+            state.hasHat = true;
+            state.hasPack = true;
+        });
+        registerSeller(ModEntities.ARTESANA, "artesana", state -> { });
         EntityRendererRegistry.register(ModEntities.VIAJERO, ctx -> new FolkMobRenderer<>(
                 ctx, new ComercianteModel(ctx.bakeLayer(ComercianteModel.LAYER)), 0.5F,
                 state -> TravelerLook.values()[state.variant].texture,
@@ -53,6 +63,17 @@ public class ComercioCriolloClient implements ClientModInitializer {
                     state.hasHat = look.hasHat;
                     state.hasPack = look.hasPack;
                 }
+        ));
+    }
+
+    private static <T extends FolkMerchantEntity> void registerSeller(
+            EntityType<T> type, String texture, Consumer<FolkRenderState> accessories
+    ) {
+        Identifier location = ComercioCriolloMod.id("textures/entity/" + texture + ".png");
+        EntityRendererRegistry.register(type, ctx -> new FolkMobRenderer<>(
+                ctx, new ComercianteModel(ctx.bakeLayer(ComercianteModel.LAYER)), 0.5F,
+                state -> location,
+                (entity, state) -> accessories.accept(state)
         ));
     }
 

@@ -11,7 +11,9 @@
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
 - Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.
 - Carga: con `garage` instalado, el tablero ofrece guacales que pesan demasiado para llevarlos a cuestas y viajan en el baúl.
-- Catorce logros en una pestaña propia: primer peso, cada comerciante, encargos, entregas, viajeros, carga y confianza.
+- Panadera, pescador y artesana. El pescador compra pescado; la panadera, huevos y maíz.
+- Cuatro artesanías de adorno para gastar pesos: mochila wayuu, chiva de barro, máscara de marimonda y balsa muisca (56 a 128 pesos).
+- Dieciséis logros en una pestaña propia: primer peso, comerciantes, encargos, entregas, viajeros, carga, confianza y artesanías.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 - Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte, el Silbón, la Candileja y el Hombre Caimán.
 

@@ -40,6 +40,11 @@ public final class OptionalItems {
         return find("homestead", path);
     }
 
+    /** Bloque colonial de {@code puebloyparamo}; vacío si no está instalado. */
+    public static Optional<Item> town(String path) {
+        return find("puebloyparamo", path);
+    }
+
     private static Optional<Item> find(String namespace, String path) {
         return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(namespace, path));
     }

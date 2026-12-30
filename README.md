@@ -6,9 +6,27 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 - **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres y la **ruana**.
 - **Vendedor ambulante (`vendedor_ambulante`)**: de frutas o de café. Vende el **sombrero vueltiao**.
 - **Mecánico (`mecanico`)**: vende vehículos armados y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
+- **Panadera (`panadera`)**: compra huevos y maíz, y vende amasijos de `gastronomia` y repostería.
+- **Pescador (`pescador`)**: compra bacalao, pez tropical y pez globo, y vende nenúfares, pepinos de mar, escamas de tortuga y conchas de nautilo.
+- **Artesana (`artesana`)**: vende las cuatro **artesanías** (abajo) y adornos, instrumentos y discos de otros mods.
 - **Tablero de encargos (`tablero_encargos`)**: trabajos pagados en pesos que cambian cada día. Está en la plaza de `pueblocriollo` y se puede fabricar (4 tablones, papel, 1 peso y 2 palos).
 - **Ruana (`ruana`)**: evita el congelamiento y da Resistencia de noche o en biomas fríos.
 - **Sombrero vueltiao (`sombrero_vueltiao`)**: Suerte, Velocidad bajo el sol y 25 % de descuento con estos comerciantes.
+
+La panadera aparece de vez en cuando en praderas de girasoles y bosques de flores; el pescador, en playas, pantanos y manglares; la artesana, en desiertos y mesetas de sabana. En `pueblocriollo` tienen puesto fijo.
+
+## Artesanías
+
+Bloques de adorno que solo vende la artesana: las compras grandes en pesos. No se fabrican. Al romperlos se recuperan.
+
+| Artesanía | Pesos |
+|---|---|
+| Mochila wayuu (`mochila_wayuu`) | 56 |
+| Chiva de barro (`chiva_barro`) | 80 |
+| Máscara de marimonda (`mascara_marimonda`) | 96 |
+| Balsa muisca (`balsa_muisca`) | 128 |
+
+Un precio de más de 64 pesos se paga con dos pilas. El descuento baja la primera. Reunir las cuatro da el logro *Un museo en la casa*.
 
 ## Encargos
 
@@ -53,12 +71,13 @@ Ninguno es obligatorio. Si están instalados:
 
 | Mod | Qué se añade |
 |---|---|
-| `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum. Sin él, el vendedor de frutas ofrece fruta vanilla |
+| `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum; la panadera, pandebonos, buñuelos, arepas y tamales. Sin él, el vendedor de frutas ofrece fruta vanilla y la panadera, repostería vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
-| `pueblocriollo` | Pone un tablero en cada plaza y es el destino que sugieren los paquetes |
+| `pueblocriollo` | Pone un tablero en cada plaza, puestos de panadería y artesanías, y un pescador en el caserío; es el destino que sugieren los paquetes |
 | `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
-| `homestead` | El tendero vende sillas Rimax (6) y hamacas (16) |
-| `musicacriolla` | El tendero vende los cuatro discos (24) |
+| `homestead` | El tendero vende sillas Rimax (6) y hamacas (16), y la artesana, mecedoras (20) |
+| `musicacriolla` | El tendero vende cuatro discos (24). La artesana, instrumentos (16–48) y los discos de champeta, mapalé y porro (24) |
+| `puebloyparamo` | La artesana vende macetas de geranios y faroles coloniales |
 | `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón y la Madremonte 8–16 |
 
 ## Configuración

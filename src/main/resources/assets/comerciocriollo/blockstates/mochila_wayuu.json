@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "comerciocriollo:block/mochila_wayuu"
+    },
+    "facing=east": {
+      "model": "comerciocriollo:block/mochila_wayuu",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "comerciocriollo:block/mochila_wayuu",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "comerciocriollo:block/mochila_wayuu",
+      "y": 270
+    }
+  }
+}

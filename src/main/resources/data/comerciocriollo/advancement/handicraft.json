@@ -1,0 +1,65 @@
+{
+  "parent": "comerciocriollo:savings",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:mochila_wayuu"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.handicraft.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.handicraft.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "mochila_wayuu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "comerciocriollo:mochila_wayuu"
+          }
+        ]
+      }
+    },
+    "chiva_barro": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "comerciocriollo:chiva_barro"
+          }
+        ]
+      }
+    },
+    "mascara_marimonda": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "comerciocriollo:mascara_marimonda"
+          }
+        ]
+      }
+    },
+    "balsa_muisca": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "comerciocriollo:balsa_muisca"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mochila_wayuu",
+      "chiva_barro",
+      "mascara_marimonda",
+      "balsa_muisca"
+    ]
+  ]
+}

@@ -1,6 +1,7 @@
 package io.github.alexf6.comerciocriollo.item;
 
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
+import io.github.alexf6.comerciocriollo.craft.Handicrafts;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
 import io.github.alexf6.comerciocriollo.job.CrateItem;
 import io.github.alexf6.comerciocriollo.job.DeliveryItem;
@@ -62,6 +63,9 @@ public final class ModItems {
     public static final Item VENDEDOR_AMBULANTE_SPAWN_EGG =
             registerSpawnEgg("vendedor_ambulante_spawn_egg", ModEntities.VENDEDOR_AMBULANTE);
     public static final Item MECANICO_SPAWN_EGG = registerSpawnEgg("mecanico_spawn_egg", ModEntities.MECANICO);
+    public static final Item PANADERA_SPAWN_EGG = registerSpawnEgg("panadera_spawn_egg", ModEntities.PANADERA);
+    public static final Item PESCADOR_SPAWN_EGG = registerSpawnEgg("pescador_spawn_egg", ModEntities.PESCADOR);
+    public static final Item ARTESANA_SPAWN_EGG = registerSpawnEgg("artesana_spawn_egg", ModEntities.ARTESANA);
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -71,9 +75,11 @@ public final class ModItems {
     private static final List<Item> MATERIAL_ITEMS = List.of(
             PESO_COLOMBIANO
     );
-    private static final List<Item> BLOCK_ITEMS = List.of(
-            TABLERO_ENCARGOS
-    );
+    private static final List<Item> BLOCK_ITEMS = Stream.concat(
+            Stream.of(TABLERO_ENCARGOS),
+            Handicrafts.ALL.stream().map(craft -> register(
+                    craft.id(), props -> new BlockItem(craft.block(), props.useBlockDescriptionPrefix())))
+    ).toList();
     private static final List<Item> GEAR_ITEMS = List.of(
             SOMBRERO_VUELTIAO,
             RUANA
@@ -81,7 +87,10 @@ public final class ModItems {
     private static final List<Item> SPAWN_EGG_ITEMS = List.of(
             TENDERO_SPAWN_EGG,
             VENDEDOR_AMBULANTE_SPAWN_EGG,
-            MECANICO_SPAWN_EGG
+            MECANICO_SPAWN_EGG,
+            PANADERA_SPAWN_EGG,
+            PESCADOR_SPAWN_EGG,
+            ARTESANA_SPAWN_EGG
     );
     private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, BLOCK_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
             .flatMap(List::stream)

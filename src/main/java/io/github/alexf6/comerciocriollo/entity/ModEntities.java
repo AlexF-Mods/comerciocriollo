@@ -37,6 +37,27 @@ public final class ModEntities {
                     .clientTrackingRange(8)
     );
 
+    public static final EntityType<PanaderaEntity> PANADERA = register(
+            "panadera",
+            EntityType.Builder.of(PanaderaEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<PescadorEntity> PESCADOR = register(
+            "pescador",
+            EntityType.Builder.of(PescadorEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<ArtesanaEntity> ARTESANA = register(
+            "artesana",
+            EntityType.Builder.of(ArtesanaEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 1.95F)
+                    .clientTrackingRange(8)
+    );
+
     /** Sentado, la cadera queda a la altura del cojín, como la de un jugador. */
     public static final EntityType<ViajeroEntity> VIAJERO = register(
             "viajero",
@@ -58,6 +79,9 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(TENDERO, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VENDEDOR_AMBULANTE, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MECANICO, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PANADERA, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PESCADOR, FolkMerchantEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ARTESANA, FolkMerchantEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VIAJERO, FolkMerchantEntity.createAttributes());
     }
 }

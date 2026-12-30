@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "comerciocriollo:block/chiva_barro"
+    },
+    "facing=east": {
+      "model": "comerciocriollo:block/chiva_barro",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "comerciocriollo:block/chiva_barro",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "comerciocriollo:block/chiva_barro",
+      "y": 270
+    }
+  }
+}

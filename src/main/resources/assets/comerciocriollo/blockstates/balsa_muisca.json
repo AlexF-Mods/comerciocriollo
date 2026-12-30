@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "comerciocriollo:block/balsa_muisca"
+    },
+    "facing=east": {
+      "model": "comerciocriollo:block/balsa_muisca",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "comerciocriollo:block/balsa_muisca",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "comerciocriollo:block/balsa_muisca",
+      "y": 270
+    }
+  }
+}

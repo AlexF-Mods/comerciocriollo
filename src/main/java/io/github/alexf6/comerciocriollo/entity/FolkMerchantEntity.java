@@ -43,8 +43,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Clase base compartida para los comerciantes locales del mod ({@link TenderoEntity} y
- * {@link VendedorAmbulanteEntity}). Maneja la interfaz vanilla de comercio, la recompensa de XP
+ * Clase base compartida para los comerciantes locales del mod. Maneja la interfaz vanilla de comercio, la recompensa de XP
  * y el descuento de cada cliente (Sombrero Vueltiao y confianza del pueblo) preservando los usos previos.
  */
 public abstract class FolkMerchantEntity extends AbstractVillager {
@@ -61,11 +60,16 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
             int maxUses,
             int xp
     ) {
-        /** El descuento va aparte del precio base, así la pantalla muestra el precio normal tachado. */
+        /**
+         * Una casilla solo admite una pila: lo que pase de ahí se paga en la segunda, hasta dos pilas. El descuento sale
+         * de la primera y va aparte del precio base, así la pantalla muestra el precio normal tachado.
+         */
         public MerchantOffer toOffer(int discountPercent, int preservedUses) {
+            int firstCost = Math.min(baseCost, currency.getDefaultMaxStackSize());
+            int secondCost = baseCost - firstCost;
             MerchantOffer offer = new MerchantOffer(
-                    new ItemCost(currency, baseCost),
-                    Optional.empty(),
+                    new ItemCost(currency, firstCost),
+                    secondCost > 0 ? Optional.of(new ItemCost(currency, secondCost)) : Optional.empty(),
                     new ItemStack(result, count),
                     maxUses,
                     xp,
@@ -84,6 +88,8 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
 
     /** Radio, en bloques, del que no se aleja un comerciante que nace en una estructura. */
     private static final int STRUCTURE_HOME_RADIUS = 10;
+    /** Lo mismo para quien atiende un puesto de mercado: siempre a la vista de su mostrador. */
+    protected static final int STALL_HOME_RADIUS = 3;
 
     /** Descuento con el que están calculadas las ofertas; -1 si hay que calcularlas. */
     private int offersDiscount = -1;
@@ -113,6 +119,11 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
 
     protected abstract List<OfferSpec> buildOfferSpecs();
 
+    /** Cuánto se aleja, en bloques, del sitio donde lo puso una estructura. */
+    protected int homeRadius() {
+        return STRUCTURE_HOME_RADIUS;
+    }
+
     /** Los que vienen con un pueblo se quedan cerca de su puesto. */
     @Override
     public SpawnGroupData finalizeSpawn(
@@ -122,7 +133,7 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
             SpawnGroupData spawnData
     ) {
         if (spawnReason == EntitySpawnReason.STRUCTURE) {
-            this.setHomeTo(this.blockPosition(), STRUCTURE_HOME_RADIUS);
+            this.setHomeTo(this.blockPosition(), homeRadius());
         }
         return super.finalizeSpawn(level, difficulty, spawnReason, spawnData);
     }

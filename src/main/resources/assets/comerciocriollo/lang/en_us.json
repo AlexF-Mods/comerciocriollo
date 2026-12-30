@@ -68,5 +68,19 @@
   "message.comerciocriollo.cargo.too_heavy": "You cannot ride while carrying crates: put them in the trunk (sneak + right click)",
   "message.comerciocriollo.cargo.paid": "%s crates delivered! You earned %s pesos",
   "advancements.comerciocriollo.big_load.title": "Loaded to the Top",
-  "advancements.comerciocriollo.big_load.description": "Hand in 18 cargo crates at once"
+  "advancements.comerciocriollo.big_load.description": "Hand in 18 cargo crates at once",
+  "entity.comerciocriollo.panadera": "Baker",
+  "item.comerciocriollo.panadera_spawn_egg": "Baker Spawn Egg",
+  "entity.comerciocriollo.pescador": "Fisherman",
+  "item.comerciocriollo.pescador_spawn_egg": "Fisherman Spawn Egg",
+  "entity.comerciocriollo.artesana": "Artisan",
+  "item.comerciocriollo.artesana_spawn_egg": "Artisan Spawn Egg",
+  "block.comerciocriollo.mochila_wayuu": "Wayuu Mochila",
+  "block.comerciocriollo.chiva_barro": "Clay Chiva",
+  "block.comerciocriollo.mascara_marimonda": "Marimonda Mask",
+  "block.comerciocriollo.balsa_muisca": "Muisca Raft",
+  "advancements.comerciocriollo.handicraft.title": "Handmade",
+  "advancements.comerciocriollo.handicraft.description": "Buy one of the artisan's handicrafts",
+  "advancements.comerciocriollo.collector.title": "A Museum at Home",
+  "advancements.comerciocriollo.collector.description": "Collect the mochila, the clay chiva, the marimonda mask and the Muisca raft"
 }

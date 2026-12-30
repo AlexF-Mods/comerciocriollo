@@ -68,5 +68,19 @@
   "message.comerciocriollo.cargo.too_heavy": "No podés montar con guacales encima: ponelos en el baúl (agacharse + clic derecho)",
   "message.comerciocriollo.cargo.paid": "¡%s guacales entregados! Ganaste %s pesos",
   "advancements.comerciocriollo.big_load.title": "Cargado hasta el techo",
-  "advancements.comerciocriollo.big_load.description": "Entregá 18 guacales de una sola vez"
+  "advancements.comerciocriollo.big_load.description": "Entregá 18 guacales de una sola vez",
+  "entity.comerciocriollo.panadera": "Panadera",
+  "item.comerciocriollo.panadera_spawn_egg": "Generar panadera",
+  "entity.comerciocriollo.pescador": "Pescador",
+  "item.comerciocriollo.pescador_spawn_egg": "Generar pescador",
+  "entity.comerciocriollo.artesana": "Artesana",
+  "item.comerciocriollo.artesana_spawn_egg": "Generar artesana",
+  "block.comerciocriollo.mochila_wayuu": "Mochila wayuu",
+  "block.comerciocriollo.chiva_barro": "Chiva de barro",
+  "block.comerciocriollo.mascara_marimonda": "Máscara de marimonda",
+  "block.comerciocriollo.balsa_muisca": "Balsa muisca",
+  "advancements.comerciocriollo.handicraft.title": "Hecho a mano",
+  "advancements.comerciocriollo.handicraft.description": "Comprá una de las piezas de la artesana",
+  "advancements.comerciocriollo.collector.title": "Un museo en la casa",
+  "advancements.comerciocriollo.collector.description": "Juntá la mochila, la chiva de barro, la máscara de marimonda y la balsa muisca"
 }

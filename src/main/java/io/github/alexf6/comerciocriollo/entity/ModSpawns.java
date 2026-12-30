@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
+import java.util.List;
+
 /**
  * Registra las reglas de colocación ({@link SpawnPlacements}) y distribución por biomas
  * para los comerciantes locales.
@@ -32,10 +34,11 @@ public final class ModSpawns {
     }
 
     private static void registerPlacements() {
-        SpawnPlacements.register(ModEntities.TENDERO, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkMerchantSpawnRules);
-        SpawnPlacements.register(ModEntities.VENDEDOR_AMBULANTE, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkMerchantSpawnRules);
+        for (EntityType<? extends FolkMerchantEntity> merchant : List.of(ModEntities.TENDERO,
+                ModEntities.VENDEDOR_AMBULANTE, ModEntities.PANADERA, ModEntities.PESCADOR, ModEntities.ARTESANA)) {
+            SpawnPlacements.register(merchant, SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkMerchantSpawnRules);
+        }
     }
 
     private static void registerBiomes() {
@@ -48,6 +51,18 @@ public final class ModSpawns {
                 BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.SAVANNA)
                         .or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE)),
                 MobCategory.CREATURE, ModEntities.VENDEDOR_AMBULANTE, 3, 1, 1
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.SUNFLOWER_PLAINS, Biomes.FLOWER_FOREST),
+                MobCategory.CREATURE, ModEntities.PANADERA, 2, 1, 1
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.SWAMP, Biomes.MANGROVE_SWAMP),
+                MobCategory.CREATURE, ModEntities.PESCADOR, 2, 1, 1
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.SAVANNA_PLATEAU),
+                MobCategory.CREATURE, ModEntities.ARTESANA, 2, 1, 1
         );
     }
 

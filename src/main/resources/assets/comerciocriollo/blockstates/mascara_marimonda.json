@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "comerciocriollo:block/mascara_marimonda"
+    },
+    "facing=east": {
+      "model": "comerciocriollo:block/mascara_marimonda",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "comerciocriollo:block/mascara_marimonda",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "comerciocriollo:block/mascara_marimonda",
+      "y": 270
+    }
+  }
+}
