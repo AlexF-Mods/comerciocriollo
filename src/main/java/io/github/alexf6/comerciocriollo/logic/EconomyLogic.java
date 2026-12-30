@@ -6,7 +6,18 @@ package io.github.alexf6.comerciocriollo.logic;
  */
 public final class EconomyLogic {
 
+    /** Ticks entre reposiciones: medio día de Minecraft, el ritmo de un aldeano. */
+    public static final long RESTOCK_INTERVAL_TICKS = 12_000L;
+
     private EconomyLogic() {
+    }
+
+    /**
+     * Indica si ya toca reponer existencias. Los tiempos son ticks de juego; si el reloj retrocede
+     * (mundo restaurado o copiado) repone, para que nadie quede agotado para siempre. O(1).
+     */
+    public static boolean isRestockDue(long lastRestockTick, long nowTick) {
+        return nowTick < lastRestockTick || nowTick - lastRestockTick >= RESTOCK_INTERVAL_TICKS;
     }
 
     /**

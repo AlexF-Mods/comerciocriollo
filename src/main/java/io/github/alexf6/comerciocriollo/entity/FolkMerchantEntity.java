@@ -5,19 +5,23 @@ import io.github.alexf6.comerciocriollo.logic.EconomyLogic;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.LookAtTradingPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal;
@@ -30,6 +34,9 @@ import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.List;
 import java.util.Optional;
@@ -73,7 +80,11 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         }
     }
 
+    /** Radio, en bloques, del que no se aleja un comerciante que nace en una estructura. */
+    private static final int STRUCTURE_HOME_RADIUS = 10;
+
     private Boolean lastCustomerHadVueltiao = null;
+    private long lastRestockTick;
 
     protected FolkMerchantEntity(EntityType<? extends AbstractVillager> entityType, Level level) {
         super(entityType, level);
@@ -91,12 +102,54 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         this.goalSelector.addGoal(1, new TradeWithPlayerGoal(this));
         this.goalSelector.addGoal(1, new LookAtTradingPlayerGoal(this));
         this.goalSelector.addGoal(2, new PanicGoal(this, 0.75));
+        this.goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.5));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.5));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
     protected abstract List<OfferSpec> buildOfferSpecs();
+
+    /** Los que vienen con un pueblo se quedan cerca de su puesto. */
+    @Override
+    public SpawnGroupData finalizeSpawn(
+            ServerLevelAccessor level,
+            DifficultyInstance difficulty,
+            EntitySpawnReason spawnReason,
+            SpawnGroupData spawnData
+    ) {
+        if (spawnReason == EntitySpawnReason.STRUCTURE) {
+            this.setHomeTo(this.blockPosition(), STRUCTURE_HOME_RADIUS);
+        }
+        return super.finalizeSpawn(level, difficulty, spawnReason, spawnData);
+    }
+
+    /** Como los aldeanos, no desaparecen al alejarse el jugador. */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
+    /** Se comprueba al abrir la tienda, no en cada tick. */
+    private void restockIfDue() {
+        long now = this.level().getGameTime();
+        if (EconomyLogic.isRestockDue(lastRestockTick, now)) {
+            this.getOffers().forEach(MerchantOffer::resetUses);
+            lastRestockTick = now;
+        }
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putLong("LastRestock", lastRestockTick);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        lastRestockTick = input.getLongOr("LastRestock", 0L);
+    }
 
     @Override
     protected void updateTrades(ServerLevel level) {
@@ -130,6 +183,7 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         if (this.getOffers().isEmpty() || lastCustomerHadVueltiao == null || lastCustomerHadVueltiao != wearingVueltiao) {
             rebuildOffersForCustomer(wearingVueltiao);
         }
+        restockIfDue();
 
         this.setTradingPlayer(player);
         this.openTradingScreen(player, this.getDisplayName(), 1);
