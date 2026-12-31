@@ -1,6 +1,7 @@
 package io.github.alexf6.comerciocriollo.client;
 
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
+import io.github.alexf6.comerciocriollo.bank.Bank;
 import io.github.alexf6.comerciocriollo.client.model.ComercianteModel;
 import io.github.alexf6.comerciocriollo.client.renderer.FolkMobRenderer;
 import io.github.alexf6.comerciocriollo.client.renderer.FolkRenderState;
@@ -12,6 +13,7 @@ import java.util.function.Consumer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
@@ -27,6 +29,7 @@ public class ComercioCriolloClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        MenuScreens.register(Bank.MENU, AtmScreen::new);
         ModelLayerRegistry.registerModelLayer(ComercianteModel.LAYER, ComercianteModel::createBodyLayer);
 
         EntityRendererRegistry.register(ModEntities.TENDERO, ctx -> new FolkMobRenderer<>(

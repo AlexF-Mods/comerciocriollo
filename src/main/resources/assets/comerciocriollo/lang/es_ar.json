@@ -82,5 +82,19 @@
   "advancements.comerciocriollo.handicraft.title": "Hecho a mano",
   "advancements.comerciocriollo.handicraft.description": "Comprá una de las piezas de la artesana",
   "advancements.comerciocriollo.collector.title": "Un museo en la casa",
-  "advancements.comerciocriollo.collector.description": "Juntá la mochila, la chiva de barro, la máscara de marimonda y la balsa muisca"
+  "advancements.comerciocriollo.collector.description": "Juntá la mochila, la chiva de barro, la máscara de marimonda y la balsa muisca",
+  "block.comerciocriollo.cajero_automatico": "Cajero automático",
+  "container.comerciocriollo.bank.balance": "Saldo: %s pesos",
+  "container.comerciocriollo.bank.carried": "Llevás encima: %s pesos",
+  "container.comerciocriollo.bank.deposit": "Depositar",
+  "container.comerciocriollo.bank.withdraw": "Extraer",
+  "container.comerciocriollo.bank.recipient": "Para",
+  "container.comerciocriollo.bank.transfer": "Transferir",
+  "container.comerciocriollo.bank.all": "Todo",
+  "container.comerciocriollo.bank.nobody": "No hay nadie más conectado",
+  "message.comerciocriollo.bank.sent": "Le transferiste %s pesos a %s",
+  "message.comerciocriollo.bank.received": "%s te transfirió %s pesos",
+  "message.comerciocriollo.bank.rejected": "No se pudo hacer la transferencia",
+  "advancements.comerciocriollo.bank_account.title": "Caja de ahorro",
+  "advancements.comerciocriollo.bank_account.description": "Depositá pesos en un cajero automático"
 }

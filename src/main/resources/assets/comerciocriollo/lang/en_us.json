@@ -82,5 +82,19 @@
   "advancements.comerciocriollo.handicraft.title": "Handmade",
   "advancements.comerciocriollo.handicraft.description": "Buy one of the artisan's handicrafts",
   "advancements.comerciocriollo.collector.title": "A Museum at Home",
-  "advancements.comerciocriollo.collector.description": "Collect the mochila, the clay chiva, the marimonda mask and the Muisca raft"
+  "advancements.comerciocriollo.collector.description": "Collect the mochila, the clay chiva, the marimonda mask and the Muisca raft",
+  "block.comerciocriollo.cajero_automatico": "ATM",
+  "container.comerciocriollo.bank.balance": "Balance: %s pesos",
+  "container.comerciocriollo.bank.carried": "On you: %s pesos",
+  "container.comerciocriollo.bank.deposit": "Deposit",
+  "container.comerciocriollo.bank.withdraw": "Withdraw",
+  "container.comerciocriollo.bank.recipient": "Pay to",
+  "container.comerciocriollo.bank.transfer": "Transfer",
+  "container.comerciocriollo.bank.all": "All",
+  "container.comerciocriollo.bank.nobody": "Nobody else is online",
+  "message.comerciocriollo.bank.sent": "You sent %s pesos to %s",
+  "message.comerciocriollo.bank.received": "%s sent you %s pesos",
+  "message.comerciocriollo.bank.rejected": "The transfer could not be made",
+  "advancements.comerciocriollo.bank_account.title": "Savings Account",
+  "advancements.comerciocriollo.bank_account.description": "Deposit pesos at an ATM"
 }

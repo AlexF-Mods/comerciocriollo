@@ -1,0 +1,25 @@
+{
+  "parent": "comerciocriollo:root",
+  "display": {
+    "icon": {
+      "id": "comerciocriollo:cajero_automatico"
+    },
+    "title": {
+      "translate": "advancements.comerciocriollo.bank_account.title"
+    },
+    "description": {
+      "translate": "advancements.comerciocriollo.bank_account.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

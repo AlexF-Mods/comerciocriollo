@@ -54,6 +54,11 @@ public final class JobLogic {
         return deliveryPay(distance) * 3 / 2;
     }
 
+    /** Pesos por llevar a un viajero en taxi: un cuarto más que en otro vehículo. */
+    public static int taxiPay(double distance) {
+        return passengerPay(distance) * 5 / 4;
+    }
+
     /** Pesos por cada guacal llevado a {@code distance} bloques; 0 si está demasiado cerca o no es un número. */
     public static int cratePay(double distance) {
         if (!(distance >= MIN_DELIVERY_DISTANCE)) {

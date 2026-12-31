@@ -8,12 +8,17 @@ import net.minecraft.world.entity.Entity;
 public final class GarageVehicles {
 
     private static final String GARAGE = "garage";
+    private static final String TAXI = "taxi";
 
     private GarageVehicles() {
     }
 
     public static boolean isInstalled() {
         return FabricLoader.getInstance().isModLoaded(GARAGE);
+    }
+
+    public static boolean isTaxi(Entity entity) {
+        return isVehicle(entity) && BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath().equals(TAXI);
     }
 
     /** {@code false} también si {@code entity} es {@code null}. */

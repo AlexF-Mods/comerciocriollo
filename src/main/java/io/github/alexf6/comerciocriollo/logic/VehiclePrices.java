@@ -18,12 +18,15 @@ public final class VehiclePrices {
     }
 
     public static final List<Price> ALL = List.of(
+            new Price("bicicleta", 12),
             new Price("motorcycle", 36),
             new Price("motocarro", 40),
             new Price("chalupa", 44),
             new Price("twingo", 48),
             new Price("motocarguero", 52),
+            new Price("taxi", 54),
             new Price("car", 56),
+            new Price("buseta", 60),
             new Price("chiva", MAX_PRICE)
     );
 

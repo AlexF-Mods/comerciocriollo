@@ -58,6 +58,8 @@ public class ViajeroEntity extends PathfinderMob {
     private GlobalPos origin;
     /** Tick de juego en el que se va. */
     private long leavesAt = Long.MAX_VALUE;
+    /** Si el último vehículo en el que subió es un taxi: paga mejor. */
+    private boolean byTaxi;
 
     public ViajeroEntity(EntityType<? extends ViajeroEntity> type, Level level) {
         super(type, level);
@@ -93,6 +95,10 @@ public class ViajeroEntity extends PathfinderMob {
         leavesAt = level().getGameTime() + GOODBYE_TICKS;
         getOff();
         playSound(SoundEvents.VILLAGER_YES, 1.0F, getVoicePitch());
+    }
+
+    public boolean cameByTaxi() {
+        return byTaxi;
     }
 
     boolean isWaitingFor(Player player) {
@@ -133,7 +139,9 @@ public class ViajeroEntity extends PathfinderMob {
         if (isPassenger() && getVehicle() != driverVehicle()) {
             getOff();
         }
-        if (!isPassenger() && level.getGameTime() >= leavesAt) {
+        if (isPassenger()) {
+            byTaxi = GarageVehicles.isTaxi(getVehicle());
+        } else if (level.getGameTime() >= leavesAt) {
             spawnAnim();
             discard();
         }
@@ -187,6 +195,7 @@ public class ViajeroEntity extends PathfinderMob {
         super.addAdditionalSaveData(output);
         output.putInt("Variant", getVariant());
         output.putLong("LeavesAt", leavesAt);
+        output.putBoolean("ByTaxi", byTaxi);
         output.storeNullable("Driver", UUIDUtil.CODEC, driver);
         output.storeNullable("Origin", GlobalPos.CODEC, origin);
     }
@@ -196,6 +205,7 @@ public class ViajeroEntity extends PathfinderMob {
         super.readAdditionalSaveData(input);
         entityData.set(DATA_VARIANT, input.getIntOr("Variant", 0));
         leavesAt = input.getLongOr("LeavesAt", Long.MAX_VALUE);
+        byTaxi = input.getBooleanOr("ByTaxi", false);
         driver = input.read("Driver", UUIDUtil.CODEC).orElse(null);
         origin = input.read("Origin", GlobalPos.CODEC).orElse(null);
     }

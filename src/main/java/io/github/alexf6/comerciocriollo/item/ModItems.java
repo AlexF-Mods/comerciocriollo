@@ -1,6 +1,7 @@
 package io.github.alexf6.comerciocriollo.item;
 
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
+import io.github.alexf6.comerciocriollo.bank.Bank;
 import io.github.alexf6.comerciocriollo.craft.Handicrafts;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
 import io.github.alexf6.comerciocriollo.job.CrateItem;
@@ -44,6 +45,8 @@ public final class ModItems {
     // Encargos
     public static final Item TABLERO_ENCARGOS = register(
             "tablero_encargos", props -> new BlockItem(JobBlocks.BOARD, props.useBlockDescriptionPrefix()));
+    public static final Item CAJERO_AUTOMATICO = register(
+            "cajero_automatico", props -> new BlockItem(Bank.ATM, props.useBlockDescriptionPrefix()));
     /** Solo sale de un tablero, que le pone su origen; por eso no está en las pestañas creativas. */
     public static final Item PAQUETE = register("paquete", props -> new DeliveryItem(props.stacksTo(1)));
     /** Tiquete de un viajero; como el paquete, solo sale de un tablero. */
@@ -76,7 +79,7 @@ public final class ModItems {
             PESO_COLOMBIANO
     );
     private static final List<Item> BLOCK_ITEMS = Stream.concat(
-            Stream.of(TABLERO_ENCARGOS),
+            Stream.of(TABLERO_ENCARGOS, CAJERO_AUTOMATICO),
             Handicrafts.ALL.stream().map(craft -> register(
                     craft.id(), props -> new BlockItem(craft.block(), props.useBlockDescriptionPrefix())))
     ).toList();

@@ -10,6 +10,7 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 - **Pescador (`pescador`)**: compra bacalao, pez tropical y pez globo, y vende nenúfares, pepinos de mar, escamas de tortuga y conchas de nautilo.
 - **Artesana (`artesana`)**: vende las cuatro **artesanías** (abajo) y adornos, instrumentos y discos de otros mods.
 - **Tablero de encargos (`tablero_encargos`)**: trabajos pagados en pesos que cambian cada día. Está en la plaza de `pueblocriollo` y se puede fabricar (4 tablones, papel, 1 peso y 2 palos).
+- **Cajero automático (`cajero_automatico`)**: guarda tus pesos en una cuenta, a salvo si mueres, y los transfiere a otros jugadores (ver [Cajero](#cajero-automático)).
 - **Ruana (`ruana`)**: evita el congelamiento y da Resistencia de noche o en biomas fríos.
 - **Sombrero vueltiao (`sombrero_vueltiao`)**: Suerte, Velocidad bajo el sol y 25 % de descuento con estos comerciantes.
 
@@ -28,6 +29,14 @@ Bloques de adorno que solo vende la artesana: las compras grandes en pesos. No s
 
 Un precio de más de 64 pesos se paga con dos pilas. El descuento baja la primera. Reunir las cuatro da el logro *Un museo en la casa*.
 
+## Cajero automático
+
+Mide dos bloques de alto. Se fabrica con `IGI` / `R$R` / `IHI`: lingotes de hierro (`I`), panel de vidrio (`G`), redstone (`R`), 1 peso (`$`) y tolva (`H`). Clic derecho para abrirlo.
+
+- **Ingresar y sacar** 1, 16, 64 o todo. Solo salen los pesos que te quepan en el inventario.
+- **Transferir** 1, 16 o 64 a otro jugador conectado. El botón con el nombre cambia de destinatario. A los dos les llega un aviso.
+- La cuenta es tuya, no del bloque: sirve en cualquier cajero y no se pierde al morir ni al romperlo. Guarda hasta 1 000 000 de pesos y no da intereses.
+
 ## Encargos
 
 Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compartidos entre todos los jugadores y todos los tableros de la zona. Romper, mover o añadir un tablero cerca no los renueva. Cambian con el día del mundo, así que dormir trae encargos nuevos; si el ciclo de día está detenido, no cambian.
@@ -43,11 +52,11 @@ Con `garage` instalado, cada zona ofrece además 3 viajeros al día.
 2. Súbete a un vehículo de `garage` con un puesto libre y parquéalo cerca: el viajero camina hasta él y se sube. Si te bajas, él también; si vuelves, se sube otra vez. No va a pie.
 3. Haz clic derecho con el tiquete en otro tablero a 300 bloques o más, con el viajero a 32 bloques o menos. Paga una vez y media lo de un paquete (12 a 60 pesos).
 
-En la moto cabe uno y en la chiva van los tres. El motocarguero no tiene puesto. Un viajero no recibe daño, solo viaja con quien tomó su tiquete y se va si pasan 3 días de Minecraft.
+En **taxi** paga un cuarto más (15 a 75 pesos). En la moto cabe uno, y en el taxi, la chiva y el autobús van los tres. El motocarguero y la bicicleta no tienen puesto. Un viajero no recibe daño, solo viaja con quien tomó su tiquete y se va si pasan 3 días de Minecraft.
 
 ### Carga
 
-Con `garage` instalado, cada zona ofrece 36 **guacales** al día. Cada uno cuesta 1 peso de depósito y ocupa un espacio, así que se llevan tantos como quepan en el baúl: 9 en la moto, 18 en el Twingo y el motocarro, y los 36 en el Yipao, la chalupa, el motocarguero y la chiva. Con el baúl ampliado caben 27 en la moto y los 36 en los demás.
+Con `garage` instalado, cada zona ofrece 36 **guacales** al día. Cada uno cuesta 1 peso de depósito y ocupa un espacio, así que se llevan tantos como quepan en el baúl: 9 en la moto y la bicicleta, 18 en el Twingo y el motocarro, 27 en el taxi y el autobús, y los 36 en el Yipao, la chalupa, el motocarguero y la chiva. Con el baúl ampliado caben 27 en la moto y la bicicleta y los 36 en los demás.
 
 - Con guacales encima se camina un 60 % más lento y no se puede montar ni planear: van en el baúl (agacharse + clic derecho). No caben en cajas de shulker ni sacos.
 - Clic derecho con uno en la mano en otro tablero a 300 bloques o más entrega todos los que lleves. Cada uno paga 3 pesos más 1 por cada 350 bloques extra, hasta 7.
@@ -74,7 +83,7 @@ Ninguno es obligatorio. Si están instalados:
 | `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum; la panadera, pandebonos, buñuelos, arepas y tamales. Sin él, el vendedor de frutas ofrece fruta vanilla y la panadera, repostería vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
 | `pueblocriollo` | Pone un tablero en cada plaza, puestos de panadería y artesanías, y un pescador en el caserío; es el destino que sugieren los paquetes |
-| `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva), y sus cuatro mejoras: tanque grande (48), llantas de taco (64), baúl ampliado (88) y motor reforzado (128). Las recetas de crafteo no cambian |
+| `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los diez vehículos, de 12 pesos (bicicleta) a 64 (chiva), y sus cuatro mejoras: tanque grande (48), llantas de taco (64), baúl ampliado (88) y motor reforzado (128). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16), y la artesana, mecedoras (20) |
 | `juegoscriollos` | El tendero vende 8 mechas (6), tejos (8) y un trompo (5); la artesana, el juego de rana (48), 3 argollas (6) y una cometa (12), y el vendedor ambulante, una argolla (3) |
 | `musicacriolla` | El tendero vende cuatro discos (24). La artesana, instrumentos (16–48) y los discos de champeta, mapalé, porro, joropo, bambuco y currulao (24) |

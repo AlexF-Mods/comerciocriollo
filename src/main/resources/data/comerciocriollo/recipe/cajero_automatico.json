@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "R$R",
+    "IHI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "$": "comerciocriollo:peso_colombiano",
+    "H": "minecraft:hopper"
+  },
+  "result": {
+    "id": "comerciocriollo:cajero_automatico",
+    "count": 1
+  }
+}

@@ -3,6 +3,8 @@
 ## [1.0.0] - Sin publicar
 
 ### Añadido
+- Cajero automático: una cuenta para guardar pesos, a salvo al morir, y transferencias entre jugadores.
+- El mecánico vende la bicicleta (12), el taxi (54) y el autobús urbano (60) de `garage`, y los viajeros pagan un cuarto más si van en taxi.
 - Peso colombiano, tendero, vendedor ambulante, ruana y sombrero vueltiao, separados de `mitosyfauna`.
 - La comida y las plumas que venden salen de `gastronomia` y `faunacriolla` si están instalados; el vendedor de frutas ofrece fruta vanilla si no.
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
@@ -17,11 +19,12 @@
 - Carga: con `garage` instalado, el tablero ofrece guacales que pesan demasiado para llevarlos a cuestas y viajan en el baúl.
 - Panadera, pescador y artesana. El pescador compra pescado; la panadera, huevos y maíz.
 - Cuatro artesanías de adorno para gastar pesos: mochila wayuu, chiva de barro, máscara de marimonda y balsa muisca (56 a 128 pesos).
-- Dieciséis logros en una pestaña propia: primer peso, comerciantes, encargos, entregas, viajeros, carga, confianza y artesanías.
+- Diecisiete logros en una pestaña propia: primer peso, comerciantes, encargos, entregas, ahorros, viajeros, carga, confianza y artesanías.
 - Tablero de encargos: pedidos y entregas entre pueblos, pagados en pesos y renovados cada día.
 - Los mitos de `mitosyfauna` sueltan pesos, también la Madremonte, el Silbón, la Candileja y el Hombre Caimán.
 
 ### Cambiado
+- Los comerciantes respiran, se mecen al andar y, parados, ofrecen la mercancía y miran a los lados.
 - Los precios con descuento muestran el precio normal tachado.
 - Arte nuevo: comerciantes, peso, ruana, sombrero vueltiao, huevos y tablero de encargos con techo de teja.
 

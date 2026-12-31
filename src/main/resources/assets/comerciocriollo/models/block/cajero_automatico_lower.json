@@ -1,0 +1,199 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "comerciocriollo:block/cajero_lado",
+    "front": "comerciocriollo:block/cajero_frente",
+    "screen": "comerciocriollo:block/cajero_pantalla",
+    "keys": "comerciocriollo:block/cajero_teclado",
+    "sign": "comerciocriollo:block/cajero_letrero",
+    "particle": "comerciocriollo:block/cajero_lado"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            12,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            8,
+            15,
+            15
+          ],
+          "texture": "#side"
+        },
+        "down": {
+          "uv": [
+            1,
+            8,
+            15,
+            15
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        7
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            9,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        3
+      ],
+      "to": [
+        14,
+        14.5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1.5,
+            14,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            2,
+            1.5,
+            14,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            9,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            3,
+            1.5,
+            7,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            7
+          ],
+          "texture": "#keys"
+        },
+        "down": {
+          "uv": [
+            2,
+            8,
+            14,
+            15
+          ],
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package io.github.alexf6.comerciocriollo;
 
+import io.github.alexf6.comerciocriollo.bank.Bank;
 import io.github.alexf6.comerciocriollo.craft.Handicrafts;
 import io.github.alexf6.comerciocriollo.entity.ModEntities;
 import io.github.alexf6.comerciocriollo.entity.ModSpawns;
@@ -23,6 +24,7 @@ public class ComercioCriolloMod implements ModInitializer {
         ComercioCriolloConfig.load();
         Delivery.init();
         JobBlocks.init();
+        Bank.init();
         Handicrafts.init();
         ModEntities.init();
         ModItems.init();

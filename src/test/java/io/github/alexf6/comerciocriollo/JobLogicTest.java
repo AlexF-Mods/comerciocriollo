@@ -96,4 +96,11 @@ class JobLogicTest {
         }
         assertEquals(SupplyJobs.ALL.size(), SupplyJobs.ALL.stream().map(SupplyJobs.Supply::item).distinct().count());
     }
+
+    @Test
+    void taxisPayAQuarterMore() {
+        assertEquals(0, JobLogic.taxiPay(JobLogic.MIN_DELIVERY_DISTANCE - 1));
+        assertEquals(15, JobLogic.taxiPay(JobLogic.MIN_DELIVERY_DISTANCE));
+        assertEquals(75, JobLogic.taxiPay(1_000_000));
+    }
 }

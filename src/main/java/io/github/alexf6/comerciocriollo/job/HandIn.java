@@ -43,6 +43,9 @@ final class HandIn {
                         "message.comerciocriollo.traveler.missing", JobLogic.TRAVELER_ARRIVAL_RADIUS));
                 return;
             }
+            if (traveler.get().cameByTaxi()) {
+                pay = JobLogic.taxiPay(distance);
+            }
             traveler.get().arrive();
         }
         // Se consume siempre, también en creativo: es el recibo del pago
