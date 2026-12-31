@@ -3,6 +3,10 @@
     {
       "id": "pueblocriollo:pueblo",
       "required": false
+    },
+    {
+      "id": "pueblocriollo:pueblo_cafetero",
+      "required": false
     }
   ]
 }
