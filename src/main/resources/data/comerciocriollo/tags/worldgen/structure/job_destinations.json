@@ -11,6 +11,10 @@
     {
       "id": "pueblocriollo:pueblo_costero",
       "required": false
+    },
+    {
+      "id": "pueblocriollo:pueblo_desierto",
+      "required": false
     }
   ]
 }
