@@ -1,5 +1,6 @@
 package io.github.alexf6.comerciocriollo.client.model;
 
+import io.github.alexf6.comerciocriollo.logic.IdleMotion;
 import io.github.alexf6.comerciocriollo.ComercioCriolloMod;
 import io.github.alexf6.comerciocriollo.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -25,6 +26,7 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
     private static final float SITTING_LEG_YAW = 0.31F;
     private static final float SITTING_ARM_PITCH = -0.63F;
 
+    private final ModelPart body;
     private final ModelPart head;
     private final ModelPart apron;
     private final ModelPart vendorHat;
@@ -36,6 +38,7 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
 
     public ComercianteModel(ModelPart root) {
         super(root);
+        this.body = root.getChild("body");
         this.head = root.getChild("head");
         this.vendorHat = this.head.getChild("vendor_hat");
         this.apron = root.getChild("apron");
@@ -101,6 +104,7 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
             this.leftLeg.yRot = -SITTING_LEG_YAW;
             this.rightArm.xRot = SITTING_ARM_PITCH;
             this.leftArm.xRot = SITTING_ARM_PITCH;
+            breathe(state);
             return;
         }
 
@@ -109,5 +113,31 @@ public class ComercianteModel extends EntityModel<FolkRenderState> {
         this.leftLeg.xRot = -swing;
         this.rightArm.xRot = -swing * 0.7F;
         this.leftArm.xRot = swing * 0.7F;
+        float bob = (1.0F - Mth.cos(state.walkAnimationPos * 1.3324F)) * 0.4F * Math.min(1.0F, state.walkAnimationSpeed);
+        for (ModelPart part : new ModelPart[] {head, body, apron, vendorBasket, rightArm, leftArm}) {
+            part.y += bob;
+        }
+        breathe(state);
+        offer(state);
+    }
+
+    private void breathe(FolkRenderState state) {
+        float breath = Mth.sin(state.idleTicks * 0.07F);
+        this.rightArm.zRot += 0.05F + breath * 0.03F;
+        this.leftArm.zRot -= 0.05F + breath * 0.03F;
+        this.head.y += breath * 0.12F;
+        this.vendorBasket.zRot += breath * 0.012F;
+    }
+
+    /** Parado, ofrece la mercancía: extiende la mano y asiente mientras habla. */
+    private void offer(FolkRenderState state) {
+        float still = 1.0F - Math.min(1.0F, state.walkAnimationSpeed);
+        float talk = IdleMotion.window(state.idleTicks, 260.0F, 70.0F, 12.0F) * still;
+        this.rightArm.xRot -= talk * (1.0F + Mth.sin(state.ageInTicks * 0.35F) * 0.12F);
+        this.rightArm.yRot -= talk * 0.25F;
+        this.head.xRot += Mth.sin(state.ageInTicks * 0.5F) * 0.08F * talk;
+        // En otro momento mira a los lados por si llega alguien
+        float glance = IdleMotion.window(state.idleTicks + 130.0F, 260.0F, 60.0F, 10.0F) * still;
+        this.head.yRot += Mth.sin(state.idleTicks * 0.1F) * 0.35F * glance;
     }
 }

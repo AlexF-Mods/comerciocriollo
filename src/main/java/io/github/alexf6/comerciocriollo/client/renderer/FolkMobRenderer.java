@@ -1,5 +1,6 @@
 package io.github.alexf6.comerciocriollo.client.renderer;
 
+import io.github.alexf6.comerciocriollo.logic.IdleMotion;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -48,6 +49,7 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
     @Override
     public void extractRenderState(T entity, FolkRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
+        state.idleTicks = IdleMotion.desync(state.ageInTicks, entity.getId());
         state.variant = 0;
         state.hasApron = false;
         state.hasHat = false;
