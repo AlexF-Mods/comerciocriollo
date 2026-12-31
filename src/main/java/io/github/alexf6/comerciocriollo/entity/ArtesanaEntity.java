@@ -37,7 +37,7 @@ public class ArtesanaEntity extends FolkMerchantEntity {
         add(list, 24, OptionalItems.music("gaita"), 1);
         add(list, 28, OptionalItems.music("caja_vallenata"), 1);
         add(list, 48, OptionalItems.music("acordeon"), 1);
-        for (String disc : List.of("champeta", "mapale", "porro")) {
+        for (String disc : List.of("champeta", "mapale", "porro", "joropo", "bambuco", "currulao")) {
             add(list, 24, OptionalItems.music("disco_" + disc), 1);
         }
         return list;

@@ -76,7 +76,7 @@ Ninguno es obligatorio. Si están instalados:
 | `pueblocriollo` | Pone un tablero en cada plaza, puestos de panadería y artesanías, y un pescador en el caserío; es el destino que sugieren los paquetes |
 | `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva), y sus cuatro mejoras: tanque grande (48), llantas de taco (64), baúl ampliado (88) y motor reforzado (128). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16), y la artesana, mecedoras (20) |
-| `musicacriolla` | El tendero vende cuatro discos (24). La artesana, instrumentos (16–48) y los discos de champeta, mapalé y porro (24) |
+| `musicacriolla` | El tendero vende cuatro discos (24). La artesana, instrumentos (16–48) y los discos de champeta, mapalé, porro, joropo, bambuco y currulao (24) |
 | `puebloyparamo` | La artesana vende macetas de geranios y faroles coloniales |
 | `mitosyfauna` | Los mitos sueltan pesos: 6–12, y El Sombrerón y la Madremonte 8–16 |
 
