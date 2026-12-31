@@ -25,6 +25,7 @@
 - Arte nuevo: comerciantes, peso, ruana, sombrero vueltiao, huevos y tablero de encargos con techo de teja.
 
 ### Corregido
+- La lluvia y la nieve atravesaban el tablero de encargos y las artesanías en 26.3.
 - Los aldeanos y animales ya no intentan atravesar el tablero de encargos: lo rodean.
 - El sombrero vueltiao se ve como un sombrero con ala; antes tapaba la cara de quien lo llevaba.
 - La espalda del canasto de los vendedores mostraba píxeles de las piernas.
