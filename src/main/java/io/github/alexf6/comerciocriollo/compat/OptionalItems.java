@@ -25,8 +25,8 @@ public final class OptionalItems {
         return find("faunacriolla", path);
     }
 
-    /** Vehículo de {@code garage}; vacío si no está instalado. */
-    public static Optional<Item> vehicle(String path) {
+    /** Vehículo o mejora de {@code garage}; vacío si no está instalado o es una versión sin mejoras. */
+    public static Optional<Item> garage(String path) {
         return find("garage", path);
     }
 

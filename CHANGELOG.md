@@ -7,6 +7,7 @@
 - La comida y las plumas que venden salen de `gastronomia` y `faunacriolla` si están instalados; el vendedor de frutas ofrece fruta vanilla si no.
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
+- El mecánico vende también las cuatro mejoras de vehículo de `garage`, de 48 a 128 pesos.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
 - Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.

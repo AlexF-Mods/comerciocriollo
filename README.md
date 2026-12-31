@@ -5,7 +5,7 @@ Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay qu
 - **Peso colombiano (`peso_colombiano`)**: se cambia por esmeraldas con el tendero.
 - **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres y la **ruana**.
 - **Vendedor ambulante (`vendedor_ambulante`)**: de frutas o de café. Vende el **sombrero vueltiao**.
-- **Mecánico (`mecanico`)**: vende vehículos armados y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
+- **Mecánico (`mecanico`)**: vende vehículos armados, sus mejoras y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
 - **Panadera (`panadera`)**: compra huevos y maíz, y vende amasijos de `gastronomia` y repostería.
 - **Pescador (`pescador`)**: compra bacalao, pez tropical y pez globo, y vende nenúfares, pepinos de mar, escamas de tortuga y conchas de nautilo.
 - **Artesana (`artesana`)**: vende las cuatro **artesanías** (abajo) y adornos, instrumentos y discos de otros mods.
@@ -47,7 +47,7 @@ En la moto cabe uno y en la chiva van los tres. El motocarguero no tiene puesto.
 
 ### Carga
 
-Con `garage` instalado, cada zona ofrece 36 **guacales** al día. Cada uno cuesta 1 peso de depósito y ocupa un espacio, así que se llevan tantos como quepan en el baúl: 9 en la moto, 18 en el Twingo y el motocarro, y los 36 en el Yipao, la chalupa, el motocarguero y la chiva.
+Con `garage` instalado, cada zona ofrece 36 **guacales** al día. Cada uno cuesta 1 peso de depósito y ocupa un espacio, así que se llevan tantos como quepan en el baúl: 9 en la moto, 18 en el Twingo y el motocarro, y los 36 en el Yipao, la chalupa, el motocarguero y la chiva. Con el baúl ampliado caben 27 en la moto y los 36 en los demás.
 
 - Con guacales encima se camina un 60 % más lento y no se puede montar ni planear: van en el baúl (agacharse + clic derecho). No caben en cajas de shulker ni sacos.
 - Clic derecho con uno en la mano en otro tablero a 300 bloques o más entrega todos los que lleves. Cada uno paga 3 pesos más 1 por cada 350 bloques extra, hasta 7.
@@ -74,7 +74,7 @@ Ninguno es obligatorio. Si están instalados:
 | `gastronomia` | Los comerciantes venden frutas, tinto, café campesino, empanadas, chocoramo y bon bon bum; la panadera, pandebonos, buñuelos, arepas y tamales. Sin él, el vendedor de frutas ofrece fruta vanilla y la panadera, repostería vanilla |
 | `faunacriolla` | El vendedor ambulante vende plumas de cóndor |
 | `pueblocriollo` | Pone un tablero en cada plaza, puestos de panadería y artesanías, y un pescador en el caserío; es el destino que sugieren los paquetes |
-| `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva). Las recetas de crafteo no cambian |
+| `garage` | El tablero ofrece viajeros y guacales de carga. El mecánico vende los siete vehículos, de 36 pesos (moto) a 64 (chiva), y sus cuatro mejoras: tanque grande (48), llantas de taco (64), baúl ampliado (88) y motor reforzado (128). Las recetas de crafteo no cambian |
 | `homestead` | El tendero vende sillas Rimax (6) y hamacas (16), y la artesana, mecedoras (20) |
 | `musicacriolla` | El tendero vende cuatro discos (24). La artesana, instrumentos (16–48) y los discos de champeta, mapalé y porro (24) |
 | `puebloyparamo` | La artesana vende macetas de geranios y faroles coloniales |

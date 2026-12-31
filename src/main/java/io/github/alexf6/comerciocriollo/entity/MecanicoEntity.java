@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 /**
- * Mecánico del pueblo: vende combustible y los vehículos de {@code garage} ya armados, y compra hierro.
+ * Mecánico del pueblo: vende combustible, los vehículos de {@code garage} ya armados y sus mejoras, y compra hierro.
  * No aparece suelto en el mundo; vive en el taller de {@code pueblocriollo}.
  */
 public class MecanicoEntity extends FolkMerchantEntity {
@@ -27,9 +27,16 @@ public class MecanicoEntity extends FolkMerchantEntity {
         // Carbón vegetal y no mineral: los aldeanos compran el mineral y se podría revender con ganancia
         list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 10, true, Items.CHARCOAL, 16, 12, 2));
         for (VehiclePrices.Price price : VehiclePrices.ALL) {
-            OptionalItems.vehicle(price.vehicle()).ifPresent(vehicle ->
-                    list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, price.pesos(), true, vehicle, 1, 2, 10)));
+            addGarage(list, price);
+        }
+        for (VehiclePrices.Price price : VehiclePrices.UPGRADES) {
+            addGarage(list, price);
         }
         return list;
+    }
+
+    private static void addGarage(List<OfferSpec> list, VehiclePrices.Price price) {
+        OptionalItems.garage(price.item()).ifPresent(item ->
+                list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, price.pesos(), true, item, 1, 2, 10)));
     }
 }
