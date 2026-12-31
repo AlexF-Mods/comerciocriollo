@@ -9,6 +9,7 @@
 - Mecánico: vende los vehículos de `garage` y carbón vegetal, y compra hierro. Las recetas de los vehículos no cambian.
 - El mecánico vende también las cuatro mejoras de vehículo de `garage`, de 48 a 128 pesos.
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
+- El tendero vende mechas, tejos y trompos; la artesana, el juego de rana, argollas y cometas, y el vendedor ambulante, argollas sueltas, si está `juegoscriollos`.
 - La artesana vende también los discos de joropo, bambuco y currulao.
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
 - Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.

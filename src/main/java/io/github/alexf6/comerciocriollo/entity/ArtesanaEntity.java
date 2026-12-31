@@ -32,6 +32,9 @@ public class ArtesanaEntity extends FolkMerchantEntity {
         add(list, 6, OptionalItems.town("maceta_geranios"), 2);
         add(list, 10, OptionalItems.town("farol_colonial"), 2);
         add(list, 20, OptionalItems.furniture("mecedora"), 1);
+        add(list, 48, OptionalItems.game("juego_rana"), 1);
+        add(list, 6, OptionalItems.game("argolla"), 3);
+        add(list, 12, OptionalItems.game("cometa"), 1);
         add(list, 16, OptionalItems.music("maracas"), 1);
         add(list, 18, OptionalItems.music("guacharaca"), 1);
         add(list, 24, OptionalItems.music("gaita"), 1);

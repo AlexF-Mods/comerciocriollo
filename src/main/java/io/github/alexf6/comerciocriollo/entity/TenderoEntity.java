@@ -15,7 +15,8 @@ import java.util.List;
 /**
  * Tendero de barrio con delantal: cambia esmeraldas por pesos colombianos (y viceversa),
  * vende víveres cotidianos, la Ruana tradicional y, si están
- * instalados, comida de {@code gastronomia}, muebles de {@code homestead} y discos de {@code musicacriolla}.
+ * instalados, comida de {@code gastronomia}, muebles de {@code homestead}, discos de {@code musicacriolla} y tejos, mechas
+ * y trompos de {@code juegoscriollos}.
  */
 public class TenderoEntity extends FolkMerchantEntity {
 
@@ -68,6 +69,12 @@ public class TenderoEntity extends FolkMerchantEntity {
             OptionalItems.music("disco_" + disc).ifPresent(record ->
                     list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 24, true, record, 1, 2, 6)));
         }
+        OptionalItems.game("mecha").ifPresent(mecha ->
+                list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 6, true, mecha, 8, 16, 2)));
+        OptionalItems.game("tejo").ifPresent(tejo ->
+                list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 8, true, tejo, 1, 8, 2)));
+        OptionalItems.game("trompo_rojo").ifPresent(top ->
+                list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 5, true, top, 1, 8, 2)));
 
         return list;
     }

@@ -100,6 +100,9 @@ public class VendedorAmbulanteEntity extends FolkMerchantEntity {
         list.add(new OfferSpec(Items.EMERALD, 4, true, ModItems.SOMBRERO_VUELTIAO, 1, 4, 8));
         OptionalItems.fauna("condor_feather").ifPresent(feather ->
                 list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 14, true, feather, 2, 8, 4)));
+        // Para jugar en la mesa de rana del parador, donde también atiende
+        OptionalItems.game("argolla").ifPresent(ring ->
+                list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 3, true, ring, 1, 8, 1)));
 
         return list;
     }

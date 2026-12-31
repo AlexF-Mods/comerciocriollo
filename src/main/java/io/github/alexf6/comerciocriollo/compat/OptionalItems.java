@@ -45,6 +45,11 @@ public final class OptionalItems {
         return find("puebloyparamo", path);
     }
 
+    /** Pieza o mesa de {@code juegoscriollos}; vacío si no está instalado. */
+    public static Optional<Item> game(String path) {
+        return find("juegoscriollos", path);
+    }
+
     private static Optional<Item> find(String namespace, String path) {
         return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(namespace, path));
     }
