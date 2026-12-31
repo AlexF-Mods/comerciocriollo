@@ -7,6 +7,10 @@
     {
       "id": "pueblocriollo:pueblo_cafetero",
       "required": false
+    },
+    {
+      "id": "pueblocriollo:pueblo_costero",
+      "required": false
     }
   ]
 }

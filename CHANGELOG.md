@@ -11,7 +11,7 @@
 - El tendero vende sillas Rimax y hamacas de `homestead` y los discos de `musicacriolla`.
 - Confianza del pueblo: cuantos más encargos haces en un pueblo, mejores precios te dan sus comerciantes (hasta 15 %).
 - Viajeros: con `garage` instalado, el tablero ofrece personas para llevar en vehículo a otro pueblo.
-- Los paquetes, viajeros y guacales también pueden ir al pueblo cafetero de `pueblocriollo`.
+- Los paquetes, viajeros y guacales también pueden ir al pueblo cafetero y al costero de `pueblocriollo`.
 - Carga: con `garage` instalado, el tablero ofrece guacales que pesan demasiado para llevarlos a cuestas y viajan en el baúl.
 - Panadera, pescador y artesana. El pescador compra pescado; la panadera, huevos y maíz.
 - Cuatro artesanías de adorno para gastar pesos: mochila wayuu, chiva de barro, máscara de marimonda y balsa muisca (56 a 128 pesos).
