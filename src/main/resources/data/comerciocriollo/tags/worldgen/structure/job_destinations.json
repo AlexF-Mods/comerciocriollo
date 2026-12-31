@@ -15,6 +15,10 @@
     {
       "id": "pueblocriollo:pueblo_desierto",
       "required": false
+    },
+    {
+      "id": "pueblocriollo:pueblo_boyacense",
+      "required": false
     }
   ]
 }
