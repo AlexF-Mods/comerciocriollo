@@ -4,8 +4,11 @@ import io.github.alexf6.comerciocriollo.ComercioCriolloConfig;
 import io.github.alexf6.comerciocriollo.item.ModItems;
 import io.github.alexf6.comerciocriollo.logic.EconomyLogic;
 import io.github.alexf6.comerciocriollo.compat.OptionalItems;
+import io.github.alexf6.comerciocriollo.job.TownMaps;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -16,12 +19,23 @@ import java.util.List;
  * Tendero de barrio con delantal: cambia esmeraldas por pesos colombianos (y viceversa),
  * vende víveres cotidianos, la Ruana tradicional y, si están
  * instalados, comida de {@code gastronomia}, muebles de {@code homestead}, discos de {@code musicacriolla} y tejos, mechas
- * y trompos de {@code juegoscriollos}.
+ * y trompos de {@code juegoscriollos}. También vende el mapa del pueblo al que hoy conviene llevar los paquetes.
  */
 public class TenderoEntity extends FolkMerchantEntity {
 
+    /** Mapa a otro pueblo, o {@code ItemStack.EMPTY} si no se conoce ninguno. */
+    private ItemStack townMap = ItemStack.EMPTY;
+
     public TenderoEntity(EntityType<? extends AbstractVillager> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Override
+    protected boolean updateStock(ServerLevel level) {
+        ItemStack current = TownMaps.mapFrom(level, blockPosition());
+        boolean changed = !ItemStack.isSameItemSameComponents(current, townMap);
+        townMap = current;
+        return changed;
     }
 
     @Override
@@ -76,6 +90,10 @@ public class TenderoEntity extends FolkMerchantEntity {
         OptionalItems.game("trompo_rojo").ifPresent(top ->
                 list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 5, true, top, 1, 8, 2)));
 
+        // Siempre al final: los usos se guardan por posición
+        if (!townMap.isEmpty()) {
+            list.add(new OfferSpec(ModItems.PESO_COLOMBIANO, 20, true, townMap, 4, 4));
+        }
         return list;
     }
 }

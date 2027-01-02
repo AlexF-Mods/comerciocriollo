@@ -55,11 +55,15 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
             Item currency,
             int baseCost,
             boolean applyDiscount,
-            Item result,
-            int count,
+            ItemStack result,
             int maxUses,
             int xp
     ) {
+        public OfferSpec(Item currency, int baseCost, boolean applyDiscount, Item result, int count, int maxUses,
+                         int xp) {
+            this(currency, baseCost, applyDiscount, new ItemStack(result, count), maxUses, xp);
+        }
+
         /**
          * Una casilla solo admite una pila: lo que pase de ahí se paga en la segunda, hasta dos pilas. El descuento sale
          * de la primera y va aparte del precio base, así la pantalla muestra el precio normal tachado.
@@ -70,7 +74,7 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
             MerchantOffer offer = new MerchantOffer(
                     new ItemCost(currency, firstCost),
                     secondCost > 0 ? Optional.of(new ItemCost(currency, secondCost)) : Optional.empty(),
-                    new ItemStack(result, count),
+                    result.copy(),
                     maxUses,
                     xp,
                     0.05F
@@ -118,6 +122,15 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
     }
 
     protected abstract List<OfferSpec> buildOfferSpecs();
+
+    /**
+     * Pone al día lo que cambia entre visitas, al abrir la tienda.
+     *
+     * @return si hay que rehacer las ofertas
+     */
+    protected boolean updateStock(ServerLevel level) {
+        return false;
+    }
 
     /** Cuánto se aleja, en bloques, del sitio donde lo puso una estructura. */
     protected int homeRadius() {
@@ -196,7 +209,7 @@ public abstract class FolkMerchantEntity extends AbstractVillager {
         boolean wearingVueltiao = player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.SOMBRERO_VUELTIAO);
         int discount = EconomyLogic.discountPercent(
                 wearingVueltiao, TownStanding.levelAt(serverLevel, this.blockPosition(), player));
-        if (this.getOffers().isEmpty() || offersDiscount != discount) {
+        if (updateStock(serverLevel) || this.getOffers().isEmpty() || offersDiscount != discount) {
             rebuildOffers(discount);
         }
         restockIfDue();

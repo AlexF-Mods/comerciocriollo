@@ -178,6 +178,10 @@ final class JobAreas extends SavedData {
             this.destination = destination;
         }
 
+        Optional<BlockPos> destination() {
+            return destination;
+        }
+
         MerchantOffers offers() {
             return offers;
         }

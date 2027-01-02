@@ -3,7 +3,7 @@
 Fabric, Minecraft 26.3, Java 25. Pesos colombianos y quienes los reciben. Hay que tenerlo en cliente y servidor.
 
 - **Peso colombiano (`peso_colombiano`)**: se cambia por esmeraldas con el tendero.
-- **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres y la **ruana**.
+- **Tendero de barrio (`tendero`)**: cambia divisas, compra cosechas y vende víveres, la **ruana** y, por 20 pesos, un mapa de otro pueblo.
 - **Vendedor ambulante (`vendedor_ambulante`)**: de frutas o de café. Vende el **sombrero vueltiao**.
 - **Mecánico (`mecanico`)**: vende vehículos armados, sus mejoras y carbón vegetal, y compra hierro. Vive en el taller de `pueblocriollo`; no aparece suelto.
 - **Panadera (`panadera`)**: compra huevos y maíz, y vende amasijos de `gastronomia` y repostería.
@@ -42,7 +42,7 @@ Mide dos bloques de alto. Se fabrica con `IGI` / `R$R` / `IHI`: lingotes de hier
 Cada zona de 192 × 192 bloques ofrece cada día 4 pedidos y 4 paquetes, compartidos entre todos los jugadores y todos los tableros de la zona. Romper, mover o añadir un tablero cerca no los renueva. Cambian con el día del mundo, así que dormir trae encargos nuevos; si el ciclo de día está detenido, no cambian.
 
 - **Pedidos**: entrega lo que piden (cosechas, cuero, sopas de `gastronomia`…) y cobra ahí mismo. Cada uno se puede hacer 2 veces al día.
-- **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo. Los pueblos generados antes de esta versión no tienen tablero.
+- **Paquetes**: deja 4 pesos de depósito, llévalo a otro tablero a 300 bloques o más y haz clic derecho con él en la mano. Paga 8 pesos más 1 por cada 50 bloques extra, hasta 40. El paquete suele sugerir las coordenadas de un pueblo; el tendero de la zona vende el mapa de ese mismo pueblo. Los pueblos generados antes de esta versión no tienen tablero.
 
 ### Viajeros
 

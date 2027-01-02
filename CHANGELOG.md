@@ -3,6 +3,7 @@
 ## [1.0.0] - Sin publicar
 
 ### Añadido
+- El tendero vende por 20 pesos el mapa del pueblo al que ese día conviene llevar los paquetes.
 - Cajero automático: una cuenta para guardar pesos, a salvo al morir, y transferencias entre jugadores.
 - El mecánico vende la bicicleta (12), el taxi (54) y el autobús urbano (60) de `garage`, y los viajeros pagan un cuarto más si van en taxi.
 - Peso colombiano, tendero, vendedor ambulante, ruana y sombrero vueltiao, separados de `mitosyfauna`.
